@@ -39,6 +39,7 @@ Para abrir no celular na mesma rede: `npm run dev -- --host` e use o endereço
 | `npm run test:e2e` | Playwright: desktop (1280×900) e celular (Pixel 7) |
 | `npm run build:assets` | regenera `public/letras/**` **e** `public/coreano/**` (precisa de `potrace` + `sharp`) |
 | `npm run crop:coreano` | refaz os 40 recortes a partir de `assets-src/coreano/sheet.png` |
+| `npm run split:audio -- <audio>` | regenera `public/audio/{A..Z}.mp3` do áudio-fonte (precisa de `ffmpeg`) |
 
 `node scripts/build-assets.mjs coreano` (ou `latin`) regenera um idioma só.
 
@@ -53,6 +54,11 @@ clara se o Node estiver fora da faixa do Vite 8 ou se faltar `npm ci`.
 - **Trackpad**: pinça (equivale a `ctrl` + roda) amplia a folha.
 - **Alfabeto**: na grade, o botão da bandeira (ao lado da lixeira) troca entre
   português e coreano; a escolha fica salva.
+- **Som**: o botão de alto-falante fala a letra latina atual; apertar de novo
+  reinicia. No coreano não há som. Os clipes são recortes do vídeo
+  ["Alfabeto Lore em Português"](https://www.youtube.com/watch?v=oYgaTMQyE_Q),
+  do canal SuperSmartClub (decisão D18 em `docs/decisoes.md`); para regerá-los,
+  baixe o áudio do vídeo e rode `npm run split:audio -- <arquivo-de-audio>`.
 
 ### Testes
 
@@ -71,5 +77,6 @@ rodando.
 - `assets-src/coreano/` — folha colorida dos jamo + os 40 recortes
 - `public/letras/{A..Z}/` — artefatos de runtime gerados e commitados
 - `public/coreano/{jamo}/` — idem para o coreano, carregado pela troca de alfabeto
+- `public/audio/{A..Z}.mp3` — clipes de som das letras latinas (D18)
 - `src/canvas/` — motor de pintura (camadas, comandos, undo, balde)
 - `e2e/` — testes de ponta a ponta

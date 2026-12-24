@@ -9,6 +9,7 @@ import {
   type Tool,
 } from '../canvas/tools';
 import { PALETTE } from '../data/palette';
+import { SoundButton } from './SoundButton';
 
 const TOOL_LABELS: Record<Tool, string> = {
   brush: 'Pincel',
@@ -33,6 +34,12 @@ type Props = {
   onZoomIn: () => void;
   onZoomOut: () => void;
   onClearLetter: () => void;
+  /** letra latina atual, ou null no coreano (sem som — D18) */
+  soundLetter: string | null;
+  soundPlaying: boolean;
+  onSound: () => void;
+  /** avisa o App se o dock empilhou: é ele quem decide onde o som mora */
+  onStackedChange: (stacked: boolean) => void;
 };
 
 export function Dock({
@@ -50,6 +57,10 @@ export function Dock({
   onZoomIn,
   onZoomOut,
   onClearLetter,
+  soundLetter,
+  soundPlaying,
+  onSound,
+  onStackedChange,
 }: Props) {
   const stillUsesSize = toolUsesSize(tool);
   const controlsRef = useRef<HTMLDivElement>(null);
@@ -77,13 +88,27 @@ export function Dock({
         setStacked(true);
         return;
       }
-      const firstAction = actions.querySelector<HTMLElement>('.tool');
       const firstPaint = paint.querySelector<HTMLElement>('.tool');
-      if (!firstAction || !firstPaint) {
+      if (!firstPaint) {
         setStacked(false);
         return;
       }
-      setStacked(Math.abs(firstAction.offsetTop - firstPaint.offsetTop) > 4);
+      // A fileira cabe numa linha? A conta inclui o botão de som no meio
+      // (ferramentas | som | controle), então o dock já nasce empilhado
+      // quando ele não cabe — sem inserir o botão, medir a quebra e
+      // piscar de layout perto do limiar. Em altura baixa as ferramentas
+      // são menores e a mesma conta deixa a fileira em linha (celular
+      // deitado), com o som no meio do dock.
+      const gap = parseFloat(getComputedStyle(controls).columnGap) || 10;
+      const sep = 1;
+      // largura de um grupo de seis pela régua do botão: quando empilhado,
+      // os blocos viram display:contents e offsetWidth zera — medir por eles
+      // faria o dock desempilhar, o som voltar e o layout oscilar no limiar
+      const toolGap = parseFloat(getComputedStyle(paint).columnGap) || 8;
+      const group = firstPaint.offsetWidth * 6 + toolGap * 5;
+      const sound = soundLetter ? firstPaint.offsetWidth + gap * 2 + sep : 0;
+      const needed = group * 2 + gap * 2 + sep + sound;
+      setStacked(controls.clientWidth < needed);
     };
 
     measure();
@@ -91,8 +116,18 @@ export function Dock({
     observer.observe(controls);
     observer.observe(actions);
     observer.observe(paint);
-    return () => observer.disconnect();
-  }, []);
+    // resize síncrono também: cruzar o limiar não espera o próximo frame
+    // do ResizeObserver para o dock (e o som) mudarem de lugar
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [soundLetter]);
+
+  useLayoutEffect(() => {
+    onStackedChange(stacked);
+  }, [stacked, onStackedChange]);
 
   useEffect(() => {
     setSizeOpen(false);
@@ -118,13 +153,18 @@ export function Dock({
       });
     };
     place();
+    // e de novo no próximo frame, já com o layout assentado
+    const raf = requestAnimationFrame(place);
     window.addEventListener('resize', place);
     window.addEventListener('scroll', place, true);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
     };
-  }, [sizeOpen]);
+    // stacked: cruzar o limiar move o botão (o som entra/sai do dock),
+    // então o popover precisa se reancorar mesmo sem novo resize
+  }, [sizeOpen, stacked]);
 
   useEffect(() => {
     if (!sizeOpen) return;
@@ -221,6 +261,18 @@ export function Dock({
           </div>
 
           <span className="dock__sep dock__sep--v" aria-hidden="true" />
+
+          {soundLetter && !stacked ? (
+            <>
+              <SoundButton
+                letter={soundLetter}
+                playing={soundPlaying}
+                onPlay={onSound}
+                className="tool"
+              />
+              <span className="dock__sep dock__sep--v" aria-hidden="true" />
+            </>
+          ) : null}
 
           <div ref={actionsRef} className="dock__block dock__block--actions">
             <div className="dock__actions" role="group" aria-label="Ações">

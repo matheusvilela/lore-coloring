@@ -1,0 +1,157 @@
+import { expect, test, type Page } from '@playwright/test';
+
+type SoundEvent = { type: 'play' | 'pause'; src: string; currentTime: number };
+
+/** Registra play/pause sem tocar áudio de verdade no CI. */
+async function stubAudio(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const events: SoundEvent[] = [];
+    (window as unknown as { __soundEvents: SoundEvent[] }).__soundEvents = events;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      events.push({ type: 'play', src: this.src, currentTime: this.currentTime });
+      return Promise.resolve();
+    };
+    HTMLMediaElement.prototype.pause = function (this: HTMLMediaElement) {
+      events.push({ type: 'pause', src: this.src, currentTime: this.currentTime });
+    };
+  });
+}
+
+async function soundEvents(page: Page): Promise<SoundEvent[]> {
+  return page.evaluate(
+    () => (window as unknown as { __soundEvents: SoundEvent[] }).__soundEvents,
+  );
+}
+
+const soundButton = (page: Page) => page.getByRole('button', { name: /Ouvir a letra/ });
+
+test('desktop grande: som no meio do dock, entre os dois grupos', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+
+  const sound = soundButton(page);
+  await expect(sound).toHaveCount(1);
+  await expect(sound).toBeVisible();
+  await expect(sound).toHaveAccessibleName('Ouvir a letra A');
+
+  const size = page.getByRole('button', { name: 'Tamanho do traço' });
+  const grid = page.getByRole('button', { name: 'Grade de letras' });
+  const [soundBox, sizeBox, gridBox] = await Promise.all([
+    sound.boundingBox(),
+    size.boundingBox(),
+    grid.boundingBox(),
+  ]);
+  expect(soundBox).not.toBeNull();
+  expect(sizeBox).not.toBeNull();
+  expect(gridBox).not.toBeNull();
+  // ferramentas | som | controle, na mesma linha e no centro da tela
+  expect(soundBox!.x).toBeGreaterThan(sizeBox!.x + sizeBox!.width);
+  expect(gridBox!.x).toBeGreaterThan(soundBox!.x + soundBox!.width);
+  expect(Math.abs(soundBox!.y - sizeBox!.y)).toBeLessThan(1);
+  expect(Math.abs(soundBox!.x + soundBox!.width / 2 - 640)).toBeLessThan(2);
+  // dois divisores: um de cada lado do som
+  await expect(page.locator('.dock__sep--v:visible')).toHaveCount(2);
+});
+
+test('celular: som no centro do pager, entre as setas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const sound = soundButton(page);
+  await expect(sound).toHaveCount(1);
+  await expect(sound).toBeVisible();
+
+  const prev = page.getByRole('button', { name: 'Letra anterior' });
+  const next = page.getByRole('button', { name: 'Próxima letra' });
+  const [soundBox, prevBox, nextBox] = await Promise.all([
+    sound.boundingBox(),
+    prev.boundingBox(),
+    next.boundingBox(),
+  ]);
+  expect(soundBox).not.toBeNull();
+  expect(prevBox).not.toBeNull();
+  expect(nextBox).not.toBeNull();
+  expect(soundBox!.x).toBeGreaterThan(prevBox!.x + prevBox!.width);
+  expect(nextBox!.x).toBeGreaterThan(soundBox!.x + soundBox!.width);
+  expect(Math.abs(soundBox!.y - prevBox!.y)).toBeLessThan(1);
+  expect(Math.abs(soundBox!.x + soundBox!.width / 2 - 195)).toBeLessThan(2);
+});
+
+test('faixa intermediária deitada: som na canaleta direita, sem tampar a folha', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 820, height: 600 });
+  await page.goto('/');
+
+  const sound = soundButton(page);
+  await expect(sound).toHaveCount(1);
+  await expect(sound).toBeVisible();
+
+  const next = page.getByRole('button', { name: 'Próxima letra' });
+  const sheet = page.locator('.sheet');
+  const [soundBox, nextBox, sheetBox] = await Promise.all([
+    sound.boundingBox(),
+    next.boundingBox(),
+    sheet.boundingBox(),
+  ]);
+  expect(soundBox).not.toBeNull();
+  expect(nextBox).not.toBeNull();
+  expect(sheetBox).not.toBeNull();
+  // abaixo da seta de próxima, alinhado com ela e fora da folha
+  expect(soundBox!.y).toBeGreaterThan(nextBox!.y + nextBox!.height);
+  expect(Math.abs(soundBox!.x - nextBox!.x)).toBeLessThan(1);
+  expect(soundBox!.x).toBeGreaterThanOrEqual(sheetBox!.x + sheetBox!.width - 1);
+});
+
+test('apertar toca a letra, reapertar reinicia e navegar para o som', async ({ page }) => {
+  await stubAudio(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+
+  const sound = soundButton(page);
+  await expect(sound).toBeVisible();
+  await sound.click();
+  await expect(sound).toHaveClass(/is-playing/);
+  await sound.click();
+
+  let events = await soundEvents(page);
+  let plays = events.filter((event) => event.type === 'play');
+  expect(plays).toHaveLength(2);
+  expect(plays[0]!.src).toContain('/audio/A.mp3');
+  expect(plays[1]!.src).toContain('/audio/A.mp3');
+  // reapertar volta ao começo
+  expect(plays[0]!.currentTime).toBe(0);
+  expect(plays[1]!.currentTime).toBe(0);
+
+  // navegar para o som e o botão passa a anunciar a nova letra, sem autoplay
+  await page.getByRole('button', { name: 'Próxima letra' }).click();
+  await expect(sound).toHaveAccessibleName('Ouvir a letra B');
+  await expect(sound).not.toHaveClass(/is-playing/);
+  events = await soundEvents(page);
+  expect(events.some((event) => event.type === 'pause' && event.src.includes('/audio/A.mp3'))).toBe(
+    true,
+  );
+  expect(events.filter((event) => event.type === 'play')).toHaveLength(2);
+
+  await sound.click();
+  events = await soundEvents(page);
+  plays = events.filter((event) => event.type === 'play');
+  expect(plays).toHaveLength(3);
+  expect(plays[2]!.src).toContain('/audio/B.mp3');
+});
+
+test('coreano não tem botão de som', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'troca de alfabeto uma vez só');
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await expect(soundButton(page)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Grade de letras' }).click();
+  await page.getByRole('button', { name: 'Alfabeto: Português. Trocar alfabeto' }).click();
+  await page.getByRole('menuitemradio', { name: 'Coreano' }).click();
+  await page.getByRole('button', { name: 'Letra ㄱ', exact: true }).click();
+
+  await expect(page.locator('.sheet')).toHaveAttribute('data-letter', 'giyeok');
+  await expect(soundButton(page)).toHaveCount(0);
+});

@@ -1,0 +1,199 @@
+{
+  "source": {
+    "title": "Alfabeto Lore em Português",
+    "channel": "SuperSmartClub",
+    "url": "https://www.youtube.com/watch?v=oYgaTMQyE_Q",
+    "note": "clipes da sequencia em portugues (~4-168s); guinchos do Q em 106.0-109.6 excluidos"
+  },
+  "format": {
+    "codec": "mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "bitrateKbps": 96,
+    "fadeMs": 15
+  },
+  "clips": [
+    {
+      "letter": "A",
+      "start": 6.81,
+      "end": 8.29,
+      "duration": 1.48,
+      "gainDb": -2.96
+    },
+    {
+      "letter": "B",
+      "start": 15.71,
+      "end": 16.89,
+      "duration": 1.18,
+      "gainDb": -1.49
+    },
+    {
+      "letter": "C",
+      "start": 23.38,
+      "end": 23.9,
+      "duration": 0.52,
+      "gainDb": 0.19
+    },
+    {
+      "letter": "D",
+      "start": 27.95,
+      "end": 28.88,
+      "duration": 0.93,
+      "gainDb": -2.53
+    },
+    {
+      "letter": "E",
+      "start": 34.58,
+      "end": 35.35,
+      "duration": 0.77,
+      "gainDb": -0.8
+    },
+    {
+      "letter": "F",
+      "start": 39.39,
+      "end": 40.51,
+      "duration": 1.12,
+      "gainDb": 0.12
+    },
+    {
+      "letter": "G",
+      "start": 45.16,
+      "end": 46.3,
+      "duration": 1.14,
+      "gainDb": -2.06
+    },
+    {
+      "letter": "H",
+      "start": 53.85,
+      "end": 55.08,
+      "duration": 1.23,
+      "gainDb": 7.79
+    },
+    {
+      "letter": "I",
+      "start": 59.56,
+      "end": 60.95,
+      "duration": 1.39,
+      "gainDb": 0.85
+    },
+    {
+      "letter": "J",
+      "start": 64.88,
+      "end": 65.92,
+      "duration": 1.04,
+      "gainDb": -3.59
+    },
+    {
+      "letter": "K",
+      "start": 69.87,
+      "end": 72.35,
+      "duration": 2.48,
+      "gainDb": -0.41
+    },
+    {
+      "letter": "L",
+      "start": 76.33,
+      "end": 77.76,
+      "duration": 1.43,
+      "gainDb": -4.04
+    },
+    {
+      "letter": "M",
+      "start": 82.05,
+      "end": 83.84,
+      "duration": 1.79,
+      "gainDb": 0.06
+    },
+    {
+      "letter": "N",
+      "start": 87.39,
+      "end": 88.26,
+      "duration": 0.87,
+      "gainDb": -1.0
+    },
+    {
+      "letter": "O",
+      "start": 94.69,
+      "end": 96.99,
+      "duration": 2.3,
+      "gainDb": -4.37
+    },
+    {
+      "letter": "P",
+      "start": 100.87,
+      "end": 101.68,
+      "duration": 0.81,
+      "gainDb": -1.47
+    },
+    {
+      "letter": "Q",
+      "start": 110.45,
+      "end": 111.48,
+      "duration": 1.03,
+      "gainDb": -5.92
+    },
+    {
+      "letter": "R",
+      "start": 114.86,
+      "end": 115.88,
+      "duration": 1.02,
+      "gainDb": -3.97
+    },
+    {
+      "letter": "S",
+      "start": 119.71,
+      "end": 120.96,
+      "duration": 1.25,
+      "gainDb": 4.95
+    },
+    {
+      "letter": "T",
+      "start": 124.48,
+      "end": 126.2,
+      "duration": 1.72,
+      "gainDb": 5.82
+    },
+    {
+      "letter": "U",
+      "start": 130.89,
+      "end": 131.72,
+      "duration": 0.83,
+      "gainDb": -6.0
+    },
+    {
+      "letter": "V",
+      "start": 138.47,
+      "end": 139.74,
+      "duration": 1.27,
+      "gainDb": -3.04
+    },
+    {
+      "letter": "W",
+      "start": 144.73,
+      "end": 146.55,
+      "duration": 1.82,
+      "gainDb": -4.78
+    },
+    {
+      "letter": "X",
+      "start": 150.23,
+      "end": 151.62,
+      "duration": 1.39,
+      "gainDb": 2.18
+    },
+    {
+      "letter": "Y",
+      "start": 157.37,
+      "end": 159.55,
+      "duration": 2.18,
+      "gainDb": -0.32
+    },
+    {
+      "letter": "Z",
+      "start": 164.65,
+      "end": 166.76,
+      "duration": 2.11,
+      "gainDb": 1.41
+    }
+  ]
+}

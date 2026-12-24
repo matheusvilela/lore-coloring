@@ -15,9 +15,10 @@ export default defineConfig({
         'icons/**',
         'letras/**',
         'coreano/**',
+        'audio/**',
       ],
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,webp,svg,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,png,webp,svg,ico,woff2,mp3}'],
         navigateFallback: '/lore-coloring/index.html',
       },
       manifest: {

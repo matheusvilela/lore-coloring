@@ -223,6 +223,18 @@ O app carrega **dois alfabetos** com a mesma tela: 26 letras latinas e os 40 jam
 - **A arte coreana continua preto e branco**, sem preenchimentos: o traço é o mesmo produto das latinas (D16), então a criança pinta com a paleta normal. Consequência aceita: o bbox mais largo deixa os jamo ~20% menores que as latinas (§8.4).
 - **Acessibilidade**: o botão anuncia `Alfabeto: Coreano. Trocar alfabeto`; o menu usa `role="menu"` com `menuitemradio`/`aria-checked`. No estúdio, `data-letter` expõe o id do asset (`giyeok`) e o `<p role="status">` mostra o glifo (`ㄱ`) com `lang="ko"`, para o leitor de tela não ler "caixa".
 
+
+### D18 · Som da letra (só latim)
+
+Pedido da criança: um botão que fala a letra atual, como no vídeo que ela assiste. Supersede o "sem som" da D10 para este caso — continua sem som de ferramenta/pintura, e o motor de desenho não muda.
+
+- **Fonte e crédito**: os clipes são recortes da sequência em português (~4–168 s) do vídeo ["Alfabeto Lore em Português"](https://www.youtube.com/watch?v=oYgaTMQyE_Q), do canal **SuperSmartClub**. O vídeo tem ainda a sequência em espanhol e uma versão "punk"; nada disso entra. Os guinchos do Q antes da vocalização principal ficaram de fora.
+- **Recorte reproduzível**: `scripts/letter-audio.json` guarda início, fim e ganho de cada letra; `scripts/split-letter-audio.mjs` regenera `public/audio/{A..Z}.mp3` a partir do áudio completo baixado localmente (a fonte não mora no repo). MP3 mono 44,1 kHz 96 kbps, fade de 15 ms nas pontas, volume normalizado entre as letras: 26 clipes, ~432 KiB no total, de 0,52 s (C) a 2,48 s (K).
+- **Só latim**: no coreano o botão não aparece em nenhum layout, e a fileira do dock volta ao formato anterior.
+- **Onde o botão mora** segue o estado real do dock, não uma largura fixa: dock em linha única → botão no meio da fileira, entre os dois grupos de seis, com divisor dos dois lados (ferramentas | som | controle); dock empilhado em duas linhas (celular e desktop pequeno) → botão no centro do pager, entre as setas embaixo da folha; faixa intermediária deitada (dock empilhado, mas setas nas canaletas) → botão na canaleta direita, abaixo da seta de próxima letra, para não tampar o desenho. O Dock mede se a fileira cabe já contando o botão, então perto do limiar não há pisca-pisca de layout; em altura baixa (celular deitado) as ferramentas menores deixam a fileira em linha e o som fica no meio do dock.
+- **Comportamento**: apertar toca a letra atual, reapertar reinicia do começo, trocar de letra ou de alfabeto para o som, nunca dois sons sobrepostos e **sem autoplay** ao navegar ou escolher na grade. As ondas do ícone pulsam enquanto toca (`prefers-reduced-motion` desliga a animação). Letra atual e vizinhas são pré-carregadas como as imagens; falha de carga é silenciosa.
+- **Offline**: os 26 MP3 entram no precache do PWA junto com os dois alfabetos.
+
 ---
 
 ## 2. Alternativas rejeitadas

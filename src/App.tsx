@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { parseSavedHistory } from './canvas/history';
 import { CANVAS_H, CANVAS_W, Painter, type HistoryState } from './canvas/Painter';
 import { DEFAULT_SIZE_T, type Tool } from './canvas/tools';
@@ -6,8 +6,10 @@ import { usePinchZoom } from './canvas/zoom';
 import { Confirm } from './components/Confirm';
 import { Dock } from './components/Dock';
 import { LetterGrid } from './components/LetterGrid';
+import { SoundButton } from './components/SoundButton';
 import { ALPHABETS, assetUrl, isLangId, storageKey, type Alphabet, type LangId } from './data/letters';
 import { DEFAULT_COLOR } from './data/palette';
+import { useLetterSound } from './sound/letterSound';
 import {
   getBase,
   getHistory,
@@ -87,6 +89,8 @@ export default function App() {
   const [sizeT, setSizeT] = useState(DEFAULT_SIZE_T);
   const [painterReady, setPainterReady] = useState(false);
   const [sheetSize, setSheetSize] = useState<SheetSize | null>(null);
+  /** null até o Dock medir: nenhum botão de som nasce no lugar errado */
+  const [dockStacked, setDockStacked] = useState<boolean | null>(null);
   const [zoomScale, setZoomScale] = useState(1);
 
   const alphabet = ALPHABETS[langId];
@@ -97,6 +101,22 @@ export default function App() {
   /** chave da pintura (`coreano:giyeok`) */
   const letterKey = storageKey(alphabet, letter);
   letterKeyRef.current = letterKey;
+
+  const soundNeighbors = useMemo(
+    () =>
+      langId === 'latin'
+        ? [
+            alphabet.letters[(index + 1) % alphabet.letters.length]!.id,
+            alphabet.letters[(index - 1 + alphabet.letters.length) % alphabet.letters.length]!.id,
+          ]
+        : [],
+    [alphabet, index, langId],
+  );
+  const { playing: soundPlaying, play: playSound } = useLetterSound(
+    langId,
+    letter,
+    soundNeighbors,
+  );
 
   const refreshPainted = useCallback(async () => {
     const keys = await paintedKeys();
@@ -491,6 +511,15 @@ export default function App() {
             <Arrow direction="left" />
           </button>
 
+          {langId === 'latin' && dockStacked ? (
+            <SoundButton
+              letter={letter}
+              playing={soundPlaying}
+              onPlay={playSound}
+              className="btn nav"
+            />
+          ) : null}
+
           <button
             className="btn nav"
             onClick={() => go(1)}
@@ -516,6 +545,10 @@ export default function App() {
         onZoomIn={zoomIn}
         onZoomOut={zoomOut}
         onClearLetter={() => clearLetter()}
+        soundLetter={langId === 'latin' ? letter : null}
+        soundPlaying={soundPlaying}
+        onSound={playSound}
+        onStackedChange={setDockStacked}
       />
 
       {confirmClearAll ? (
