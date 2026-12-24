@@ -57,7 +57,20 @@ export type PainterEvents = {
   onAction?: (action: 'stroke' | 'erase' | 'fill') => void;
   /** Camada de cor alterada (autosave). */
   onPaintDirty?: () => void;
+  /**
+   * Segurar parado na folha (D19): o toque já foi descartado sem pintar
+   * quando isto é chamado; quem escuta decide o que fazer (tocar o som).
+   */
+  onLongPress?: () => void;
 };
+
+/** Tempo parado na folha para o long press disparar (D19). */
+const LONG_PRESS_MS = 550;
+/**
+ * Folga de movimento do long press, em píxeis de tela (independe do zoom):
+ * arrastar além disso antes do tempo vira pintura normal, sem som.
+ */
+const LONG_PRESS_SLOP_PX = 14;
 
 /**
  * Motor de pintura.
@@ -107,6 +120,24 @@ export class Painter {
    * uma região inteira sem querer.
    */
   private pendingFill: Point | null = null;
+  /**
+   * Long press em espera (D19): ponteiro parado na folha com pincel, giz ou
+   * balde. Se o tempo fechar sem arrastar além da folga, o toque é descartado
+   * sem pintar e `onLongPress` dispara. Desligado no coreano (sem som).
+   */
+  private longPressEnabled = false;
+  private longPress: {
+    pointerId: number;
+    clientX: number;
+    clientY: number;
+    /** Última posição/tempo de movimento de verdade (distingue segurar de desenhar devagar). */
+    lastX: number;
+    lastY: number;
+    lastMoveAt: number;
+    timer: number;
+  } | null = null;
+  /** Toque já consumido pelo long press: arrastar com ele não pinta até soltar. */
+  private consumedPointer: number | null = null;
   private frame = 0;
   private loadToken = 0;
   private destroyed = false;
@@ -149,6 +180,12 @@ export class Painter {
       this.size = resolveSize(this.tool, state.sizeT);
     }
     this.sheet.dataset.tool = this.tool;
+  }
+
+  /** Liga/desliga o long press na folha (só faz sentido onde há som: latim). */
+  setLongPressEnabled(enabled: boolean): void {
+    this.longPressEnabled = enabled;
+    if (!enabled) this.cancelLongPress();
   }
 
   /**
@@ -272,6 +309,8 @@ export class Painter {
     if (id === null) return;
 
     const inProgress = this.current;
+    this.cancelLongPress();
+    this.consumedPointer = null;
     this.activePointer = null;
     this.current = null;
     this.pendingFill = null;
@@ -375,6 +414,7 @@ export class Painter {
 
   destroy(): void {
     this.destroyed = true;
+    this.cancelLongPress();
     if (this.frame) cancelAnimationFrame(this.frame);
     this.discardAllSessions();
     this.closeBase();
@@ -785,6 +825,8 @@ export class Painter {
     this.clearRedoStack();
     this.commands = [];
     this.current = null;
+    this.cancelLongPress();
+    this.consumedPointer = null;
     if (this.frame) {
       cancelAnimationFrame(this.frame);
       this.frame = 0;
@@ -816,6 +858,16 @@ export class Painter {
 
   /** Finaliza traço/borracha ao sair da letra; balde pendente é cancelado. */
   private commitInProgressGesture(): void {
+    // trocar de letra no meio da espera não pode disparar o som na letra nova
+    this.cancelLongPress();
+    if (this.consumedPointer !== null) {
+      if (this.sheet.hasPointerCapture(this.consumedPointer)) {
+        this.sheet.releasePointerCapture(this.consumedPointer);
+      }
+      this.consumedPointer = null;
+      this.activePointer = null;
+      return;
+    }
     if (this.pendingFill) {
       this.pendingFill = null;
       if (this.activePointer !== null && this.sheet.hasPointerCapture(this.activePointer)) {
@@ -856,11 +908,80 @@ export class Painter {
 
   /* ---------- eventos de ponteiro ---------- */
 
+  /** Arma o long press (D19) para pincel, giz e balde; borracha/mover ficam fora. */
+  private armLongPress(event: PointerEvent): void {
+    if (!this.longPressEnabled || this.tool === 'eraser' || this.tool === 'move') return;
+    const pointerId = event.pointerId;
+    this.longPress = {
+      pointerId,
+      clientX: event.clientX,
+      clientY: event.clientY,
+      lastX: event.clientX,
+      lastY: event.clientY,
+      lastMoveAt: performance.now(),
+      timer: window.setTimeout(() => this.fireLongPress(pointerId), LONG_PRESS_MS),
+    };
+  }
+
+  private cancelLongPress(): void {
+    if (!this.longPress) return;
+    window.clearTimeout(this.longPress.timer);
+    this.longPress = null;
+  }
+
+  /**
+   * Tempo fechado com o dedo parado: descarta o toque sem deixar tinta
+   * (traço só vive na camada wet; balde ainda não preencheu), consome o
+   * ponteiro até soltar e avisa quem escuta.
+   */
+  private fireLongPress(pointerId: number): void {
+    if (!this.longPress || this.longPress.pointerId !== pointerId) return;
+    if (this.activePointer !== pointerId) {
+      this.longPress = null;
+      return;
+    }
+    // Ainda se movendo dentro da folga é desenho lento, não segurar parado:
+    // adia e recheca quando o ponteiro estiver quieto há um tempo.
+    const stillFor = performance.now() - this.longPress.lastMoveAt;
+    const moved = Math.hypot(
+      this.longPress.lastX - this.longPress.clientX,
+      this.longPress.lastY - this.longPress.clientY,
+    );
+    if (moved > 3 && stillFor < LONG_PRESS_MS) {
+      this.longPress.timer = window.setTimeout(
+        () => this.fireLongPress(pointerId),
+        LONG_PRESS_MS - stillFor,
+      );
+      return;
+    }
+    this.longPress = null;
+
+    this.consumedPointer = pointerId;
+    this.current = null;
+    this.pendingFill = null;
+    if (this.frame) {
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+    }
+    this.wctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+    try {
+      navigator.vibrate?.(10);
+    } catch {
+      // sem vibração neste aparelho/navegador: o som é o retorno
+    }
+    this.events.onLongPress?.();
+  }
+
   private onPointerDown = (event: PointerEvent): void => {
     if (this.tool === 'move') return;
 
-    // um dedo por vez: o segundo ponteiro é ignorado (rejeição de palma)
-    if (this.activePointer !== null) return;
+    // um dedo por vez: o segundo ponteiro é ignorado (rejeição de palma) e
+    // cancela um long press em espera — o gesto virou pinça
+    if (this.activePointer !== null) {
+      this.cancelLongPress();
+      return;
+    }
     if (event.pointerType === 'mouse' && event.button !== 0) return;
 
     event.preventDefault();
@@ -871,6 +992,7 @@ export class Painter {
       this.activePointer = event.pointerId;
       this.sheet.setPointerCapture(event.pointerId);
       this.pendingFill = point;
+      this.armLongPress(event);
       return;
     }
 
@@ -891,10 +1013,32 @@ export class Painter {
       pts: [point],
     };
     this.renderWet();
+    this.armLongPress(event);
   };
 
   private onPointerMove = (event: PointerEvent): void => {
-    if (this.activePointer !== event.pointerId || !this.current) return;
+    if (this.activePointer !== event.pointerId) return;
+    // toque consumido pelo long press: arrastar com ele não pinta
+    if (this.consumedPointer === event.pointerId) {
+      event.preventDefault();
+      return;
+    }
+    // arrastou além da folga antes do tempo: é pintura, sem som
+    if (this.longPress) {
+      if (
+        Math.hypot(event.clientX - this.longPress.clientX, event.clientY - this.longPress.clientY) >
+        LONG_PRESS_SLOP_PX
+      ) {
+        this.cancelLongPress();
+      } else if (
+        Math.hypot(event.clientX - this.longPress.lastX, event.clientY - this.longPress.lastY) > 2
+      ) {
+        this.longPress.lastX = event.clientX;
+        this.longPress.lastY = event.clientY;
+        this.longPress.lastMoveAt = performance.now();
+      }
+    }
+    if (!this.current) return;
     event.preventDefault();
 
     // getCoalescedEvents entrega as amostras que o navegador agrupou no mesmo frame
@@ -920,6 +1064,17 @@ export class Painter {
 
   private onPointerUp = (event: PointerEvent): void => {
     if (this.activePointer !== event.pointerId) return;
+    this.cancelLongPress();
+
+    // soltar depois do long press não pinta nem preenche: toque consumido
+    if (this.consumedPointer === event.pointerId) {
+      this.consumedPointer = null;
+      this.activePointer = null;
+      if (this.sheet.hasPointerCapture(event.pointerId)) {
+        this.sheet.releasePointerCapture(event.pointerId);
+      }
+      return;
+    }
 
     if (this.pendingFill) {
       const point = this.pendingFill;
@@ -958,6 +1113,23 @@ export class Painter {
   /** Cancelamento (troca de orientação, gesto do sistema): balde pendente não pinta. */
   private onPointerCancel = (event: PointerEvent): void => {
     if (this.activePointer !== event.pointerId) return;
+    // cancelou durante a espera do long press (ou já consumido): sem som, sem tinta
+    if (this.longPress || this.consumedPointer === event.pointerId) {
+      this.cancelLongPress();
+      this.consumedPointer = null;
+      this.current = null;
+      this.pendingFill = null;
+      this.activePointer = null;
+      if (this.frame) {
+        cancelAnimationFrame(this.frame);
+        this.frame = 0;
+      }
+      this.wctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      if (this.sheet.hasPointerCapture(event.pointerId)) {
+        this.sheet.releasePointerCapture(event.pointerId);
+      }
+      return;
+    }
     if (this.pendingFill) {
       this.pendingFill = null;
       this.activePointer = null;

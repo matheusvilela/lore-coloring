@@ -25,6 +25,35 @@ async function soundEvents(page: Page): Promise<SoundEvent[]> {
 
 const soundButton = (page: Page) => page.getByRole('button', { name: /Ouvir a letra/ });
 
+/** Píxeis opacos na camada de cor (mesma asserção dos outros specs). */
+async function paintPixels(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('.layer--paint');
+    if (!canvas) return -1;
+    const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+    let n = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 0) n++;
+    return n;
+  });
+}
+
+async function plays(page: Page): Promise<SoundEvent[]> {
+  return (await soundEvents(page)).filter((event) => event.type === 'play');
+}
+
+/** Centro da folha, onde o gesto de segurar acontece. */
+async function sheetCenter(page: Page): Promise<{ cx: number; cy: number }> {
+  const box = (await page.locator('.sheet').boundingBox())!;
+  return { cx: box.x + box.width / 2, cy: box.y + box.height / 2 };
+}
+
+/** Segura parado bem acima do limiar de 550 ms do long press (D19). */
+async function holdStill(page: Page, cx: number, cy: number): Promise<void> {
+  await page.mouse.move(cx, cy);
+  await page.mouse.down();
+  await page.waitForTimeout(800);
+}
+
 test('desktop grande: som no meio do dock, entre os dois grupos', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
@@ -154,4 +183,93 @@ test('coreano não tem botão de som', async ({ page }, testInfo) => {
 
   await expect(page.locator('.sheet')).toHaveAttribute('data-letter', 'giyeok');
   await expect(soundButton(page)).toHaveCount(0);
+});
+
+test('segurar na folha toca a letra sem pintar; arrastar com o mesmo toque não pinta', async ({
+  page,
+}) => {
+  await stubAudio(page);
+  await page.goto('/');
+  const sound = soundButton(page);
+  await expect(sound).toBeVisible();
+  const { cx, cy } = await sheetCenter(page);
+
+  await holdStill(page, cx, cy);
+  await expect.poll(async () => (await plays(page)).length).toBe(1);
+  expect((await plays(page))[0]!.src).toContain('/audio/A.mp3');
+  // o botão anima junto, pelo mesmo caminho de reprodução
+  await expect(sound).toHaveClass(/is-playing/);
+
+  // ainda com o dedo/mouse apertado: arrastar não começa a pintar
+  await page.mouse.move(cx + 140, cy, { steps: 14 });
+  await page.mouse.up();
+  expect(await paintPixels(page)).toBe(0);
+  await expect(page.getByRole('button', { name: 'Desfazer' })).toBeDisabled();
+
+  // soltar e segurar de novo toca de novo
+  await holdStill(page, cx, cy);
+  await expect.poll(async () => (await plays(page)).length).toBe(2);
+  await page.mouse.up();
+  expect(await paintPixels(page)).toBe(0);
+});
+
+test('arrastar antes do limiar pinta normalmente e não toca', async ({ page }) => {
+  await stubAudio(page);
+  await page.goto('/');
+  await expect(soundButton(page)).toBeVisible();
+  const { cx, cy } = await sheetCenter(page);
+
+  await page.mouse.move(cx - 80, cy);
+  await page.mouse.down();
+  await page.mouse.move(cx + 80, cy, { steps: 16 });
+  // mesmo esperando parado depois do arrasto, o gesto já virou pintura
+  await page.waitForTimeout(800);
+  await page.mouse.up();
+
+  expect(await plays(page)).toHaveLength(0);
+  await expect.poll(() => paintPixels(page)).toBeGreaterThan(800);
+  await expect(page.getByRole('button', { name: 'Desfazer' })).toBeEnabled();
+});
+
+test('balde segurado toca sem preencher; borracha segurada não toca', async ({ page }) => {
+  await stubAudio(page);
+  await page.goto('/');
+  await expect(soundButton(page)).toBeVisible();
+  const { cx, cy } = await sheetCenter(page);
+
+  await page.getByRole('button', { name: 'Balde de tinta' }).click();
+  await holdStill(page, cx, cy);
+  await expect.poll(async () => (await plays(page)).length).toBe(1);
+  await page.mouse.up();
+  // soltar depois do som não preenche a região
+  expect(await paintPixels(page)).toBe(0);
+  await expect(page.getByRole('button', { name: 'Desfazer' })).toBeDisabled();
+
+  await page.getByRole('button', { name: 'Borracha' }).click();
+  await holdStill(page, cx, cy);
+  await page.mouse.up();
+  expect(await plays(page)).toHaveLength(1);
+});
+
+test('coreano: segurar na folha não toca e pinta como sempre', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'troca de alfabeto uma vez só');
+
+  await stubAudio(page);
+  await page.goto('/');
+  await expect(soundButton(page)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Grade de letras' }).click();
+  await page.getByRole('button', { name: 'Alfabeto: Português. Trocar alfabeto' }).click();
+  await page.getByRole('menuitemradio', { name: 'Coreano' }).click();
+  await page.getByRole('button', { name: 'Letra ㄱ', exact: true }).click();
+  await expect(page.locator('.sheet')).toHaveAttribute('data-letter', 'giyeok');
+
+  const { cx, cy } = await sheetCenter(page);
+  await holdStill(page, cx, cy);
+  await page.mouse.up();
+
+  expect(await plays(page)).toHaveLength(0);
+  // sem gesto armado, o toque parado é um pontinho de tinta comum
+  await expect.poll(() => paintPixels(page)).toBeGreaterThan(0);
+  await expect(page.getByRole('button', { name: 'Desfazer' })).toBeEnabled();
 });
