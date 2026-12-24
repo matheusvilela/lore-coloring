@@ -130,26 +130,30 @@ test('no celular: o divisor some na coluna', async ({ page }) => {
   await expect(page.locator('.dock__sep--v')).toBeHidden();
 });
 
-test('no desktop largo: pintura à esquerda das ações com divisor no meio', async ({ page }) => {
+test('no desktop largo: pintura à esquerda das ações com divisores no meio', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
 
   const undo = page.getByRole('button', { name: 'Desfazer' });
   const bucket = page.getByRole('button', { name: 'Balde de tinta' });
-  const sep = page.locator('.dock__sep--v');
+  // ferramentas | som | controle: um divisor de cada lado do som (D18)
+  const seps = page.locator('.dock__sep--v');
+  await expect(seps).toHaveCount(2);
 
   const undoBox = await undo.boundingBox();
   const bucketBox = await bucket.boundingBox();
-  const sepBox = await sep.boundingBox();
+  const sepBoxes = await Promise.all([seps.nth(0).boundingBox(), seps.nth(1).boundingBox()]);
   expect(undoBox).not.toBeNull();
   expect(bucketBox).not.toBeNull();
-  expect(sepBox).not.toBeNull();
-
-  expect(bucketBox!.x).toBeLessThan(sepBox!.x);
-  expect(sepBox!.x).toBeLessThan(undoBox!.x);
+  for (const sepBox of sepBoxes) {
+    expect(sepBox).not.toBeNull();
+    expect(bucketBox!.x).toBeLessThan(sepBox!.x);
+    expect(sepBox!.x).toBeLessThan(undoBox!.x);
+  }
   const dy = Math.abs((undoBox?.y ?? 0) - (bucketBox?.y ?? 0));
   expect(dy).toBeLessThanOrEqual(8);
-  await expect(sep).toBeVisible();
+  await expect(seps.first()).toBeVisible();
+  await expect(seps.nth(1)).toBeVisible();
 });
 
 test('no desktop estreito: pintura na linha de cima sem divisor vertical', async ({ page }) => {
