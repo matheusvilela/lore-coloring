@@ -55,9 +55,11 @@ clara se o Node estiver fora da faixa do Vite 8 ou se faltar `npm ci`.
 - **Alfabeto**: na grade, o botão da bandeira (ao lado da lixeira) troca entre
   português e coreano; a escolha fica salva.
 - **Som**: o botão de alto-falante fala a letra latina atual; apertar de novo
-  reinicia. No coreano não há som. Os clipes são recortes do vídeo
+  reinicia. **Segurar o dedo parado no desenho** (pincel, giz ou balde) também
+  fala a letra, sem deixar tinta; arrastar pinta normalmente. No coreano não
+  há som. Os clipes são recortes do vídeo
   ["Alfabeto Lore em Português"](https://www.youtube.com/watch?v=oYgaTMQyE_Q),
-  do canal SuperSmartClub (decisão D18 em `docs/decisoes.md`); para regerá-los,
+  do canal SuperSmartClub (decisões D18 e D19 em `docs/decisoes.md`); para regerá-los,
   baixe o áudio do vídeo e rode `npm run split:audio -- <arquivo-de-audio>`.
 
 ### Testes

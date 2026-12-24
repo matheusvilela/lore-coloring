@@ -117,6 +117,9 @@ export default function App() {
     letter,
     soundNeighbors,
   );
+  /** O Painter nasce uma vez; o long press chama sempre o play da letra atual. */
+  const playSoundRef = useRef(playSound);
+  playSoundRef.current = playSound;
 
   const refreshPainted = useCallback(async () => {
     const keys = await paintedKeys();
@@ -196,6 +199,8 @@ export default function App() {
       {
         onHistoryChange,
         onPaintDirty: () => scheduleSaveRef.current(),
+        // segurar na folha toca pelo mesmo caminho do botão (D19)
+        onLongPress: () => playSoundRef.current(),
       },
       { tool, color, sizeT },
     );
@@ -209,6 +214,11 @@ export default function App() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // long press na folha só onde há som (latim); no coreano segurar pinta como sempre
+  useEffect(() => {
+    painterRef.current?.setLongPressEnabled(langId === 'latin');
+  }, [langId, painterReady]);
 
   useLayoutEffect(() => {
     const app = appRef.current;

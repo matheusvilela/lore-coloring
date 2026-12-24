@@ -235,6 +235,17 @@ Pedido da criança: um botão que fala a letra atual, como no vídeo que ela ass
 - **Comportamento**: apertar toca a letra atual, reapertar reinicia do começo, trocar de letra ou de alfabeto para o som, nunca dois sons sobrepostos e **sem autoplay** ao navegar ou escolher na grade. As ondas do ícone pulsam enquanto toca (`prefers-reduced-motion` desliga a animação). Letra atual e vizinhas são pré-carregadas como as imagens; falha de carga é silenciosa.
 - **Offline**: os 26 MP3 entram no precache do PWA junto com os dois alfabetos.
 
+### D19 · Som ao segurar na folha (long press)
+
+Além do botão (D18), segurar o dedo parado sobre o desenho toca o som da letra. A criança tenta apertar a própria letra, então o gesto precisa existir sem atrapalhar o colorir — o conflito é que apertar na folha já começa o traço.
+
+- **Limiares**: 550 ms parado, com folga de 14 px de tela (independe do zoom). Arrastar além da folga antes do tempo cancela o gesto e pinta normalmente, sem atraso no início do traço: o traço nasce no `pointerdown` como sempre e só é descartado se o tempo fechar com o dedo parado. Mexer dentro da folga reinicia a contagem da imobilidade — desenhar devagar um traço curto não dispara o som nem perde o traço.
+- **Toque descartado sem tinta**: ao disparar, o traço em andamento (que só vive na camada wet) ou o preenchimento pendente do balde são jogados fora — nenhum pontinho, nenhum comando no histórico, desfazer/refazer intactos. O ponteiro fica consumido até soltar: arrastar com o mesmo toque depois do som não pinta; só o próximo toque pinta. Soltar e segurar de novo toca de novo, reiniciando como o botão.
+- **Ferramentas**: vale para pincel, giz e balde (no balde, segurar toca e cancela o preenchimento ao soltar). Borracha e mover ficam fora — a borracha age direto na camada de cor e desfazer o apagado do gesto seria frágil; mover é navegação, não desenho.
+- **Só latim, mesmo caminho do botão**: o `Painter` expõe `onLongPress` e o App conecta no mesmo `play` do botão de alto-falante, que anima junto; trocar de letra para o som como na D18. No coreano o gesto nem é armado (`setLongPressEnabled`), então segurar pinta como sempre.
+- **Cancelamentos**: segundo dedo/pinça durante a espera, `pointercancel` e troca de letra no meio da espera cancelam sem som e sem tinta.
+- **Retorno tátil**: vibração curta (~10 ms) ao disparar, onde o aparelho suporta.
+
 ---
 
 ## 2. Alternativas rejeitadas
