@@ -123,7 +123,7 @@ export class Painter {
   /**
    * Long press em espera (D19): ponteiro parado na folha com pincel, giz ou
    * balde. Se o tempo fechar sem arrastar além da folga, o toque é descartado
-   * sem pintar e `onLongPress` dispara. Desligado no coreano (sem som).
+   * sem pintar e `onLongPress` dispara. Desligado em alfabeto sem som (coreano).
    */
   private longPressEnabled = false;
   private longPress: {
@@ -182,7 +182,7 @@ export class Painter {
     this.sheet.dataset.tool = this.tool;
   }
 
-  /** Liga/desliga o long press na folha (só faz sentido onde há som: latim). */
+  /** Liga/desliga o long press na folha (só faz sentido onde há som: latim e russo). */
   setLongPressEnabled(enabled: boolean): void {
     this.longPressEnabled = enabled;
     if (!enabled) this.cancelLongPress();

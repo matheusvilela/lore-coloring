@@ -26,6 +26,11 @@ export type Alphabet = {
   storagePrefix: string;
   /** como o aviso de "limpar tudo" se refere ao conjunto */
   countLabel: string;
+  /**
+   * Diretório dos clipes de som em `public/` (`<audioDir>/<id>.mp3`), ou
+   * ausente quando o alfabeto não tem som (coreano — D18/D21).
+   */
+  audioDir?: string;
   letters: readonly LetterDef[];
 };
 
@@ -135,6 +140,7 @@ export const ALPHABETS: Record<LangId, Alphabet> = {
     dir: 'letras',
     storagePrefix: '',
     countLabel: 'todas as 26 letras',
+    audioDir: 'audio',
     letters: LATIN,
   },
   coreano: {
@@ -151,6 +157,7 @@ export const ALPHABETS: Record<LangId, Alphabet> = {
     dir: 'russo',
     storagePrefix: 'russo:',
     countLabel: 'todas as 33 letras',
+    audioDir: 'audio/russo',
     letters: RUSSO,
   },
 };

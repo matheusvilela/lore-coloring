@@ -1,0 +1,347 @@
+{
+  "note": "coletanea dos melhores clipes entre as fontes; 7 letras refeitas (ka, en, pe, te, u, ef, tse) aprovadas em audição como primeira versão",
+  "format": {
+    "codec": "mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "bitrateKbps": 96,
+    "fadeMs": 15
+  },
+  "sources": {
+    "v1": {
+      "title": "Russian Alphabet lore: Season 1",
+      "channel": "GameMoviesPlay",
+      "url": "https://www.youtube.com/watch?v=cyRsgwAodWI",
+      "file": "v1.m4a"
+    },
+    "v2": {
+      "title": "Russian Alphabet Lore | Season 1",
+      "channel": "Dumb Ways To Die In Rio",
+      "url": "https://www.youtube.com/watch?v=8EgAmbntgdo",
+      "file": "v2.m4a"
+    },
+    "cole-pe": {
+      "title": "Cole's Russian Alphabet Lore Remastered — episódio П",
+      "channel": "Cole's Russian Alphabet Lore Remastered",
+      "url": "https://www.youtube.com/watch?v=PNPTqD2QiI0",
+      "file": "cole-pe.m4a"
+    },
+    "cole-u": {
+      "title": "Cole's Russian Alphabet Lore Remastered — episódio У",
+      "channel": "Cole's Russian Alphabet Lore Remastered",
+      "url": "https://www.youtube.com/watch?v=-EsAlAqWeFI",
+      "file": "cole-u.m4a"
+    },
+    "fede-ef": {
+      "title": "F | Russian Alphabet Lore",
+      "channel": "FEDETALES THE INVASION",
+      "url": "https://www.youtube.com/watch?v=2v75H5idbxU",
+      "file": "fede-ef.m4a"
+    },
+    "fede-tse": {
+      "title": "Ц | Russian Alphabet Lore",
+      "channel": "FEDETALES THE INVASION",
+      "url": "https://www.youtube.com/watch?v=luHBWD6fqE4",
+      "file": "fede-tse.m4a"
+    }
+  },
+  "clips": [
+    {
+      "id": "a",
+      "letter": "А",
+      "source": "v1",
+      "start": 15.15,
+      "end": 16.22,
+      "duration": 1.07,
+      "gainDb": -3.8
+    },
+    {
+      "id": "be",
+      "letter": "Б",
+      "source": "v1",
+      "start": 20.49,
+      "end": 21.49,
+      "duration": 1.0,
+      "gainDb": -6.0
+    },
+    {
+      "id": "ve",
+      "letter": "В",
+      "source": "v1",
+      "start": 22.3,
+      "end": 23.63,
+      "duration": 1.33,
+      "gainDb": 2.45
+    },
+    {
+      "id": "ghe",
+      "letter": "Г",
+      "source": "v2",
+      "start": 8.5,
+      "end": 8.86,
+      "duration": 0.36,
+      "gainDb": 4.74
+    },
+    {
+      "id": "de",
+      "letter": "Д",
+      "source": "v2",
+      "start": 11.05,
+      "end": 12.77,
+      "duration": 1.72,
+      "gainDb": -0.24
+    },
+    {
+      "id": "ie",
+      "letter": "Е",
+      "source": "v1",
+      "start": 50.65,
+      "end": 51.33,
+      "duration": 0.68,
+      "gainDb": -4.3
+    },
+    {
+      "id": "io",
+      "letter": "Ё",
+      "source": "v2",
+      "start": 28.14,
+      "end": 30.21,
+      "duration": 2.07,
+      "gainDb": -0.4
+    },
+    {
+      "id": "zhe",
+      "letter": "Ж",
+      "source": "v2",
+      "start": 32.96,
+      "end": 34.5,
+      "duration": 1.54,
+      "gainDb": -1.5
+    },
+    {
+      "id": "ze",
+      "letter": "З",
+      "source": "v1",
+      "start": 90.74,
+      "end": 91.34,
+      "duration": 0.6,
+      "gainDb": -2.34
+    },
+    {
+      "id": "i",
+      "letter": "И",
+      "source": "v1",
+      "start": 105.74,
+      "end": 106.6,
+      "duration": 0.86,
+      "gainDb": -3.63
+    },
+    {
+      "id": "i-kratkoe",
+      "letter": "Й",
+      "source": "v2",
+      "start": 57.66,
+      "end": 58.34,
+      "duration": 0.68,
+      "gainDb": 6.6
+    },
+    {
+      "id": "ka",
+      "letter": "К",
+      "source": "v1",
+      "start": 176.27,
+      "end": 177.55,
+      "duration": 1.28,
+      "gainDb": 0.81
+    },
+    {
+      "id": "el",
+      "letter": "Л",
+      "source": "v1",
+      "start": 198.71,
+      "end": 199.63,
+      "duration": 0.92,
+      "gainDb": -1.9
+    },
+    {
+      "id": "em",
+      "letter": "М",
+      "source": "v2",
+      "start": 106.14,
+      "end": 107.16,
+      "duration": 1.02,
+      "gainDb": 7.08
+    },
+    {
+      "id": "en",
+      "letter": "Н",
+      "source": "v1",
+      "start": 218.96,
+      "end": 220.7,
+      "duration": 1.74,
+      "gainDb": -0.62
+    },
+    {
+      "id": "o",
+      "letter": "О",
+      "source": "v2",
+      "start": 136.27,
+      "end": 136.98,
+      "duration": 0.71,
+      "gainDb": 4.21
+    },
+    {
+      "id": "pe",
+      "letter": "П",
+      "source": "cole-pe",
+      "start": 0.79,
+      "end": 1.51,
+      "duration": 0.72,
+      "gainDb": 0.42
+    },
+    {
+      "id": "er",
+      "letter": "Р",
+      "source": "v2",
+      "start": 201.36,
+      "end": 202.17,
+      "duration": 0.81,
+      "gainDb": 0.68
+    },
+    {
+      "id": "es",
+      "letter": "С",
+      "source": "v1",
+      "start": 304.19,
+      "end": 305.09,
+      "duration": 0.9,
+      "gainDb": -3.73
+    },
+    {
+      "id": "te",
+      "letter": "Т",
+      "source": "v1",
+      "start": 313.24,
+      "end": 315.14,
+      "duration": 1.9,
+      "gainDb": -1.1
+    },
+    {
+      "id": "u",
+      "letter": "У",
+      "source": "cole-u",
+      "start": 5.9,
+      "end": 6.53,
+      "duration": 0.63,
+      "gainDb": -5.38
+    },
+    {
+      "id": "ef",
+      "letter": "Ф",
+      "source": "fede-ef",
+      "start": 1.54,
+      "end": 2.17,
+      "duration": 0.63,
+      "gainDb": 1.84
+    },
+    {
+      "id": "kha",
+      "letter": "Х",
+      "source": "v1",
+      "start": 463.87,
+      "end": 465.32,
+      "duration": 1.45,
+      "gainDb": -2.11
+    },
+    {
+      "id": "tse",
+      "letter": "Ц",
+      "source": "fede-tse",
+      "start": 8.27,
+      "end": 9.43,
+      "duration": 1.16,
+      "gainDb": 1.63
+    },
+    {
+      "id": "che",
+      "letter": "Ч",
+      "source": "v1",
+      "start": 499.97,
+      "end": 502.34,
+      "duration": 2.37,
+      "gainDb": -6.0
+    },
+    {
+      "id": "sha",
+      "letter": "Ш",
+      "source": "v2",
+      "start": 525.7,
+      "end": 526.73,
+      "duration": 1.03,
+      "gainDb": -3.0
+    },
+    {
+      "id": "shcha",
+      "letter": "Щ",
+      "source": "v1",
+      "start": 570.28,
+      "end": 570.85,
+      "duration": 0.57,
+      "gainDb": -2.99
+    },
+    {
+      "id": "tverdy-znak",
+      "letter": "Ъ",
+      "source": "v1",
+      "start": 586.27,
+      "end": 588.05,
+      "duration": 1.78,
+      "gainDb": -1.14
+    },
+    {
+      "id": "yery",
+      "letter": "Ы",
+      "source": "v2",
+      "start": 577.23,
+      "end": 578.62,
+      "duration": 1.39,
+      "gainDb": -1.76
+    },
+    {
+      "id": "myagky-znak",
+      "letter": "Ь",
+      "source": "v2",
+      "start": 632.27,
+      "end": 634.22,
+      "duration": 1.95,
+      "gainDb": 6.67
+    },
+    {
+      "id": "e",
+      "letter": "Э",
+      "source": "v2",
+      "start": 688.68,
+      "end": 689.74,
+      "duration": 1.06,
+      "gainDb": -1.26
+    },
+    {
+      "id": "iu",
+      "letter": "Ю",
+      "source": "v2",
+      "start": 705.25,
+      "end": 707.49,
+      "duration": 2.24,
+      "gainDb": 4.89
+    },
+    {
+      "id": "ia",
+      "letter": "Я",
+      "source": "v1",
+      "start": 1487.48,
+      "end": 1489.58,
+      "duration": 2.1,
+      "gainDb": -0.19
+    }
+  ]
+}

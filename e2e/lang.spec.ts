@@ -160,7 +160,7 @@ test('no celular: bandeira ao lado da lixeira e menu ancorado no botão', async 
   await expect(langButton(page, 'Coreano')).toBeVisible();
 });
 
-test('russo: grade de 33, sem som, pintura separada do latim', async ({ page }, testInfo) => {
+test('russo: grade de 33, com som, pintura separada do latim', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'IndexedDB compartilhado: um worker por vez');
 
   await page.goto('/');
@@ -183,8 +183,8 @@ test('russo: grade de 33, sem som, pintura separada do latim', async ({ page }, 
   await expect(status).toHaveText('А');
   await expect(status).toHaveAttribute('lang', 'ru');
   await expect.poll(() => inkPixels(page)).toBeGreaterThan(2000);
-  // sem botão de som no russo (D20) e sem a pintura do A latino
-  await expect(page.getByRole('button', { name: /Ouvir a letra/ })).toHaveCount(0);
+  // botão de som no russo (D21) anunciando o glifo, e sem a pintura do A latino
+  await expect(page.getByRole('button', { name: 'Ouvir a letra А' })).toBeVisible();
   expect(await paintPixels(page)).toBe(0);
 
   await stroke(page);

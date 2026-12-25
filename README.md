@@ -40,6 +40,7 @@ Para abrir no celular na mesma rede: `npm run dev -- --host` e use o endereço
 | `npm run build:assets` | regenera `public/letras/**`, `public/coreano/**` **e** `public/russo/**` (precisa de `potrace` + `sharp`) |
 | `npm run crop:coreano` | refaz os 40 recortes a partir de `assets-src/coreano/sheet.png` |
 | `npm run split:audio -- <audio>` | regenera `public/audio/{A..Z}.mp3` do áudio-fonte (precisa de `ffmpeg`) |
+| `npm run split:audio:russo -- <pasta>` | regenera `public/audio/russo/*.mp3` dos áudios-fonte (precisa de `ffmpeg`) |
 
 `node scripts/build-assets.mjs coreano` (ou `latin`/`russo`) regenera um idioma só.
 
@@ -54,13 +55,18 @@ clara se o Node estiver fora da faixa do Vite 8 ou se faltar `npm ci`.
 - **Trackpad**: pinça (equivale a `ctrl` + roda) amplia a folha.
 - **Alfabeto**: na grade, o botão da bandeira (ao lado da lixeira) troca entre
   português, coreano e russo; a escolha fica salva.
-- **Som**: o botão de alto-falante fala a letra latina atual; apertar de novo
-  reinicia. **Segurar o dedo parado no desenho** (pincel, giz ou balde) também
-  fala a letra, sem deixar tinta; arrastar pinta normalmente. No coreano e no
-  russo não há som. Os clipes são recortes do vídeo
+- **Som**: o botão de alto-falante fala a letra atual (latim e russo); apertar
+  de novo reinicia. **Segurar o dedo parado no desenho** (pincel, giz ou
+  balde) também fala a letra, sem deixar tinta; arrastar pinta normalmente.
+  No coreano não há som. Os clipes latinos são recortes do vídeo
   ["Alfabeto Lore em Português"](https://www.youtube.com/watch?v=oYgaTMQyE_Q),
-  do canal SuperSmartClub (decisões D18 e D19 em `docs/decisoes.md`); para regerá-los,
-  baixe o áudio do vídeo e rode `npm run split:audio -- <arquivo-de-audio>`.
+  do canal SuperSmartClub; os russos são uma coletânea de quatro canais
+  (GameMoviesPlay, Dumb Ways To Die In Rio, Cole's Russian Alphabet Lore
+  Remastered e FEDETALES THE INVASION) — créditos e trechos em
+  `scripts/russo-audio.json` (decisões D18, D19 e D21 em `docs/decisoes.md`).
+  Para regenerá-los, baixe os áudios dos vídeos e rode
+  `npm run split:audio -- <arquivo-de-audio>` (latim) ou
+  `npm run split:audio:russo -- <pasta-com-as-fontes>` (russo).
 
 ### Testes
 
@@ -80,7 +86,8 @@ rodando.
 - `assets-src/russo/` — as 33 fontes russas (11 reaproveitadas do latim)
 - `public/letras/{A..Z}/` — artefatos de runtime gerados e commitados
 - `public/coreano/{jamo}/` — idem para o coreano, carregado pela troca de alfabeto
-- `public/russo/{letra}/` — idem para o russo (sem som, D20)
+- `public/russo/{letra}/` — idem para o russo (D20)
 - `public/audio/{A..Z}.mp3` — clipes de som das letras latinas (D18)
+- `public/audio/russo/{id}.mp3` — clipes de som das letras russas (D21)
 - `src/canvas/` — motor de pintura (camadas, comandos, undo, balde)
 - `e2e/` — testes de ponta a ponta

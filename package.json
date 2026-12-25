@@ -15,7 +15,8 @@
     "build:assets": "node scripts/build-assets.mjs",
     "crop:coreano": "node scripts/crop-coreano.mjs",
     "build:icons": "node scripts/build-icons.mjs",
-    "split:audio": "node scripts/split-letter-audio.mjs"
+    "split:audio": "node scripts/split-letter-audio.mjs",
+    "split:audio:russo": "node scripts/split-russo-audio.mjs"
   },
   "dependencies": {
     "idb": "^8.0.4",
