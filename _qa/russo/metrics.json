@@ -16,7 +16,7 @@
     "w": 2048,
     "h": 1531
   },
-  "total": 2982205,
+  "total": 2985129,
   "metrics": [
     {
       "letter": "a",
@@ -31,8 +31,8 @@
       "paths": 4,
       "regions": 7,
       "paintable": 4,
-      "largestPct": 27.3,
-      "bytes": 76465
+      "largestPct": 26.8,
+      "bytes": 76650
     },
     {
       "letter": "ve",
@@ -47,16 +47,16 @@
       "paths": 4,
       "regions": 8,
       "paintable": 5,
-      "largestPct": 15.5,
-      "bytes": 67404
+      "largestPct": 15.2,
+      "bytes": 68326
     },
     {
       "letter": "de",
       "paths": 4,
       "regions": 4,
       "paintable": 3,
-      "largestPct": 28.3,
-      "bytes": 77126
+      "largestPct": 27.8,
+      "bytes": 78470
     },
     {
       "letter": "ie",
@@ -71,40 +71,40 @@
       "paths": 4,
       "regions": 11,
       "paintable": 3,
-      "largestPct": 17.1,
-      "bytes": 73325
+      "largestPct": 17,
+      "bytes": 72363
     },
     {
       "letter": "zhe",
       "paths": 3,
       "regions": 15,
       "paintable": 8,
-      "largestPct": 17.4,
-      "bytes": 119292
+      "largestPct": 17.5,
+      "bytes": 118484
     },
     {
       "letter": "ze",
       "paths": 2,
       "regions": 7,
-      "paintable": 4,
+      "paintable": 3,
       "largestPct": 22.2,
-      "bytes": 81077
+      "bytes": 80861
     },
     {
       "letter": "i",
-      "paths": 5,
-      "regions": 7,
+      "paths": 4,
+      "regions": 6,
       "paintable": 5,
       "largestPct": 28.4,
-      "bytes": 105124
+      "bytes": 105286
     },
     {
       "letter": "i-kratkoe",
       "paths": 4,
       "regions": 11,
       "paintable": 8,
-      "largestPct": 18.5,
-      "bytes": 101661
+      "largestPct": 18.3,
+      "bytes": 101383
     },
     {
       "letter": "ka",
@@ -120,7 +120,7 @@
       "regions": 8,
       "paintable": 4,
       "largestPct": 16.6,
-      "bytes": 88403
+      "bytes": 88023
     },
     {
       "letter": "em",
@@ -149,10 +149,10 @@
     {
       "letter": "pe",
       "paths": 3,
-      "regions": 7,
+      "regions": 8,
       "paintable": 4,
-      "largestPct": 23,
-      "bytes": 90087
+      "largestPct": 22.5,
+      "bytes": 90656
     },
     {
       "letter": "er",
@@ -183,16 +183,16 @@
       "paths": 4,
       "regions": 8,
       "paintable": 7,
-      "largestPct": 10,
-      "bytes": 89710
+      "largestPct": 10.1,
+      "bytes": 88314
     },
     {
       "letter": "ef",
       "paths": 2,
       "regions": 12,
       "paintable": 11,
-      "largestPct": 8.5,
-      "bytes": 95911
+      "largestPct": 8.4,
+      "bytes": 97648
     },
     {
       "letter": "kha",
@@ -208,55 +208,55 @@
       "regions": 8,
       "paintable": 7,
       "largestPct": 13.9,
-      "bytes": 86988
+      "bytes": 86936
     },
     {
       "letter": "che",
       "paths": 5,
       "regions": 5,
       "paintable": 3,
-      "largestPct": 16.7,
-      "bytes": 73420
+      "largestPct": 16.5,
+      "bytes": 72997
     },
     {
       "letter": "sha",
       "paths": 4,
       "regions": 9,
       "paintable": 6,
-      "largestPct": 32.4,
-      "bytes": 102809
+      "largestPct": 32,
+      "bytes": 103302
     },
     {
       "letter": "shcha",
       "paths": 4,
-      "regions": 10,
+      "regions": 9,
       "paintable": 3,
-      "largestPct": 26.9,
-      "bytes": 96353
+      "largestPct": 26.4,
+      "bytes": 95856
     },
     {
       "letter": "tverdy-znak",
       "paths": 2,
       "regions": 8,
       "paintable": 5,
-      "largestPct": 20.8,
-      "bytes": 74061
+      "largestPct": 20.5,
+      "bytes": 74162
     },
     {
       "letter": "yery",
       "paths": 4,
       "regions": 6,
       "paintable": 4,
-      "largestPct": 26.9,
-      "bytes": 88300
+      "largestPct": 26.4,
+      "bytes": 88690
     },
     {
       "letter": "myagky-znak",
-      "paths": 3,
+      "paths": 4,
       "regions": 5,
       "paintable": 4,
-      "largestPct": 20.1,
-      "bytes": 64987
+      "largestPct": 19.8,
+      "bytes": 64530
     },
     {
       "letter": "e",
@@ -264,23 +264,23 @@
       "regions": 4,
       "paintable": 3,
       "largestPct": 19.3,
-      "bytes": 83194
+      "bytes": 83561
     },
     {
       "letter": "iu",
       "paths": 6,
       "regions": 10,
       "paintable": 7,
-      "largestPct": 23.2,
-      "bytes": 121065
+      "largestPct": 23.1,
+      "bytes": 122979
     },
     {
       "letter": "ia",
       "paths": 4,
       "regions": 9,
-      "paintable": 5,
-      "largestPct": 22.2,
-      "bytes": 86954
+      "paintable": 4,
+      "largestPct": 22.1,
+      "bytes": 87163
     }
   ]
 }
