@@ -246,6 +246,16 @@ Além do botão (D18), segurar o dedo parado sobre o desenho toca o som da letra
 - **Cancelamentos**: segundo dedo/pinça durante a espera, `pointercancel` e troca de letra no meio da espera cancelam sem som e sem tinta.
 - **Retorno tátil**: vibração curta (~10 ms) ao disparar, onde o aparelho suporta.
 
+### D20 · Alfabeto russo (33 letras, sem som)
+
+Terceiro alfabeto no seletor de bandeiras, ao lado do português e do coreano. Inicialmente **sem som**: botão de alto-falante e long press continuam só no latim (D18/D19); no russo, segurar na folha pinta como sempre.
+
+- **Arte**: 11 letras reaproveitam a arte latina de mesmo desenho (А=A, В=B, Е=E, К=K, М=M, Н=H, О=O, Р=P, С=C, Т=T, Х=X) — a pintura, não: cada alfabeto guarda a sua (`russo:a` ≠ `A`). As outras 22 são artes novas no mesmo estilo, aprovadas em prancha de harmonia com as 33 juntas antes de vetorizar.
+- **Sem preto preenchido**: olhos, pupilas, bocas, dentes e língua das letras novas são contorno + interior branco colorível, como no latino — preto só no traço. Variedade de olhos e bocas entre as letras, como no conjunto latino.
+- **Traço igualado**: as fontes novas foram normalizadas para o canvas 329×251 com altura de glifo ~205 px e espessura de traço medida e igualada à latina (~4,0–4,5 px na fonte) antes do pipeline; contornos fechados conferidos letra a letra pelo mapa de regiões do balde.
+- **Pipeline**: `scripts/russo-letras.mjs` é a tabela (id, glifo, reuso); `node scripts/build-assets.mjs russo` regenera `public/russo/**` e a prancha em `_qa/russo/`. Fontes em `assets-src/russo/<id>.png`.
+- **Seletor**: bandeira russa em `src/assets/bandeiras/ru.svg`, grade com 33 letras, escolha salva como os outros alfabetos, `lang="ru"` no anúncio da letra, assets no precache do PWA.
+
 ---
 
 ## 2. Alternativas rejeitadas

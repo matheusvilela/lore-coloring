@@ -14,8 +14,9 @@
  * Idiomas:
  *   latin   A–Z, arte já em traço preto (lê direto a luminância)
  *   coreano 40 jamo, arte colorida (extrai só o traço preto antes de vetorizar)
+ *   russo   33 letras, arte já em traço preto (11 reaproveitadas do latim)
  *
- * Uso: node scripts/build-assets.mjs [latin|coreano|all]
+ * Uso: node scripts/build-assets.mjs [latin|coreano|russo|all]
  * Requer: potrace (Homebrew) e sharp (devDependency).
  */
 import fs from 'node:fs';
@@ -23,6 +24,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 import { JAMO } from './coreano-jamo.mjs';
+import { RUSSO } from './russo-letras.mjs';
 
 const LANGS = {
   latin: {
@@ -57,6 +59,13 @@ const LANGS = {
         { x0: 140, y0: 67, x1: 159, y1: 81 },                    // pupila direita
       ],
     },
+  },
+  russo: {
+    src: 'assets-src/russo',
+    out: 'public/russo',
+    qa: '_qa/russo',
+    letters: RUSSO.map((l) => ({ id: l.id, label: l.glyph })),
+    ink: 'dark',
   },
 };
 

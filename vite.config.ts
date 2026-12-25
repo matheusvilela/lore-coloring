@@ -15,6 +15,7 @@ export default defineConfig({
         'icons/**',
         'letras/**',
         'coreano/**',
+        'russo/**',
         'audio/**',
       ],
       workbox: {

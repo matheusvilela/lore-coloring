@@ -75,7 +75,7 @@ export default function App() {
 
   const [langId, setLangId] = useState<LangId>(savedLang);
   /** Cada alfabeto guarda a letra em que a criança estava. */
-  const [indexByLang, setIndexByLang] = useState<Record<LangId, number>>({ latin: 0, coreano: 0 });
+  const [indexByLang, setIndexByLang] = useState<Record<LangId, number>>({ latin: 0, coreano: 0, russo: 0 });
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
 
@@ -215,7 +215,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // long press na folha só onde há som (latim); no coreano segurar pinta como sempre
+  // long press na folha só onde há som (latim); no coreano e no russo segurar pinta como sempre
   useEffect(() => {
     painterRef.current?.setLongPressEnabled(langId === 'latin');
   }, [langId, painterReady]);
@@ -477,7 +477,7 @@ export default function App() {
         className="letter-status"
         role="status"
         aria-live="polite"
-        lang={langId === 'coreano' ? 'ko' : undefined}
+        lang={langId === 'coreano' ? 'ko' : langId === 'russo' ? 'ru' : undefined}
       >
         {letterDef.glyph}
       </p>

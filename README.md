@@ -1,8 +1,8 @@
 # lore-coloring
 
 App de colorir com as letras do *Alphabet Lore*, para celular, tablet e desktop.
-Dois alfabetos na mesma tela: as 26 letras latinas e os 40 jamo coreanos — a
-bandeira no canto da grade troca.
+Três alfabetos na mesma tela: as 26 letras latinas, os 40 jamo coreanos e as
+33 letras russas — a bandeira no canto da grade troca.
 
 **Versão publicada:** https://matheusvilela.github.io/lore-coloring/
 
@@ -37,11 +37,11 @@ Para abrir no celular na mesma rede: `npm run dev -- --host` e use o endereço
 | `npm run preview` | serve o `dist/` em `http://localhost:4173/lore-coloring/` |
 | `npm run typecheck` | só a checagem de tipos |
 | `npm run test:e2e` | Playwright: desktop (1280×900) e celular (Pixel 7) |
-| `npm run build:assets` | regenera `public/letras/**` **e** `public/coreano/**` (precisa de `potrace` + `sharp`) |
+| `npm run build:assets` | regenera `public/letras/**`, `public/coreano/**` **e** `public/russo/**` (precisa de `potrace` + `sharp`) |
 | `npm run crop:coreano` | refaz os 40 recortes a partir de `assets-src/coreano/sheet.png` |
 | `npm run split:audio -- <audio>` | regenera `public/audio/{A..Z}.mp3` do áudio-fonte (precisa de `ffmpeg`) |
 
-`node scripts/build-assets.mjs coreano` (ou `latin`) regenera um idioma só.
+`node scripts/build-assets.mjs coreano` (ou `latin`/`russo`) regenera um idioma só.
 
 Antes de `dev` e `build` roda `scripts/preflight.mjs`, que falha com mensagem
 clara se o Node estiver fora da faixa do Vite 8 ou se faltar `npm ci`.
@@ -53,11 +53,11 @@ clara se o Node estiver fora da faixa do Vite 8 ou se faltar `npm ci`.
 - **Teclado**: `←`/`→` trocam de letra, `Ctrl/Cmd+Z` desfaz, `0` volta o zoom.
 - **Trackpad**: pinça (equivale a `ctrl` + roda) amplia a folha.
 - **Alfabeto**: na grade, o botão da bandeira (ao lado da lixeira) troca entre
-  português e coreano; a escolha fica salva.
+  português, coreano e russo; a escolha fica salva.
 - **Som**: o botão de alto-falante fala a letra latina atual; apertar de novo
   reinicia. **Segurar o dedo parado no desenho** (pincel, giz ou balde) também
-  fala a letra, sem deixar tinta; arrastar pinta normalmente. No coreano não
-  há som. Os clipes são recortes do vídeo
+  fala a letra, sem deixar tinta; arrastar pinta normalmente. No coreano e no
+  russo não há som. Os clipes são recortes do vídeo
   ["Alfabeto Lore em Português"](https://www.youtube.com/watch?v=oYgaTMQyE_Q),
   do canal SuperSmartClub (decisões D18 e D19 em `docs/decisoes.md`); para regerá-los,
   baixe o áudio do vídeo e rode `npm run split:audio -- <arquivo-de-audio>`.
@@ -77,8 +77,10 @@ rodando.
 - `docs/decisoes.md` — decisões de produto e arquitetura (fonte da verdade)
 - `assets-src/letras/` — sprites originais (raster, 329×251)
 - `assets-src/coreano/` — folha colorida dos jamo + os 40 recortes
+- `assets-src/russo/` — as 33 fontes russas (11 reaproveitadas do latim)
 - `public/letras/{A..Z}/` — artefatos de runtime gerados e commitados
 - `public/coreano/{jamo}/` — idem para o coreano, carregado pela troca de alfabeto
+- `public/russo/{letra}/` — idem para o russo (sem som, D20)
 - `public/audio/{A..Z}.mp3` — clipes de som das letras latinas (D18)
 - `src/canvas/` — motor de pintura (camadas, comandos, undo, balde)
 - `e2e/` — testes de ponta a ponta
