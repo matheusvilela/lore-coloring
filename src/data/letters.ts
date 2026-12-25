@@ -7,7 +7,7 @@
  * coreano, que nasceu depois, entra prefixado (`lore:paint:coreano:giyeok`).
  */
 
-export type LangId = 'latin' | 'coreano';
+export type LangId = 'latin' | 'coreano' | 'russo';
 
 export type LetterDef = {
   /** pasta em `public/<dir>/` e sufixo da chave de pintura */
@@ -26,6 +26,11 @@ export type Alphabet = {
   storagePrefix: string;
   /** como o aviso de "limpar tudo" se refere ao conjunto */
   countLabel: string;
+  /**
+   * Diretório dos clipes de som em `public/` (`<audioDir>/<id>.mp3`), ou
+   * ausente quando o alfabeto não tem som (coreano — D18/D21).
+   */
+  audioDir?: string;
   letters: readonly LetterDef[];
 };
 
@@ -84,6 +89,50 @@ const COREANO: LetterDef[] = (
   ] as const
 ).map(([id, glyph]) => ({ id, glyph }));
 
+/**
+ * As 33 letras russas na ordem do alfabeto. Fonte da verdade do pipeline:
+ * `scripts/russo-letras.mjs` — a ordem e os nomes aqui têm que acompanhar
+ * aquela tabela. 11 letras reaproveitam a arte latina de mesmo desenho
+ * (А=A, В=B, Е=E, К=K, М=M, Н=H, О=O, Р=P, С=C, Т=T, Х=X).
+ */
+const RUSSO: LetterDef[] = (
+  [
+    ['a', 'А'],
+    ['be', 'Б'],
+    ['ve', 'В'],
+    ['ghe', 'Г'],
+    ['de', 'Д'],
+    ['ie', 'Е'],
+    ['io', 'Ё'],
+    ['zhe', 'Ж'],
+    ['ze', 'З'],
+    ['i', 'И'],
+    ['i-kratkoe', 'Й'],
+    ['ka', 'К'],
+    ['el', 'Л'],
+    ['em', 'М'],
+    ['en', 'Н'],
+    ['o', 'О'],
+    ['pe', 'П'],
+    ['er', 'Р'],
+    ['es', 'С'],
+    ['te', 'Т'],
+    ['u', 'У'],
+    ['ef', 'Ф'],
+    ['kha', 'Х'],
+    ['tse', 'Ц'],
+    ['che', 'Ч'],
+    ['sha', 'Ш'],
+    ['shcha', 'Щ'],
+    ['tverdy-znak', 'Ъ'],
+    ['yery', 'Ы'],
+    ['myagky-znak', 'Ь'],
+    ['e', 'Э'],
+    ['iu', 'Ю'],
+    ['ia', 'Я'],
+  ] as const
+).map(([id, glyph]) => ({ id, glyph }));
+
 export const ALPHABETS: Record<LangId, Alphabet> = {
   latin: {
     id: 'latin',
@@ -91,6 +140,7 @@ export const ALPHABETS: Record<LangId, Alphabet> = {
     dir: 'letras',
     storagePrefix: '',
     countLabel: 'todas as 26 letras',
+    audioDir: 'audio',
     letters: LATIN,
   },
   coreano: {
@@ -101,12 +151,25 @@ export const ALPHABETS: Record<LangId, Alphabet> = {
     countLabel: 'os 40 jamo',
     letters: COREANO,
   },
+  russo: {
+    id: 'russo',
+    label: 'Russo',
+    dir: 'russo',
+    storagePrefix: 'russo:',
+    countLabel: 'todas as 33 letras',
+    audioDir: 'audio/russo',
+    letters: RUSSO,
+  },
 };
 
-export const ALPHABET_LIST: readonly Alphabet[] = [ALPHABETS.latin, ALPHABETS.coreano];
+export const ALPHABET_LIST: readonly Alphabet[] = [
+  ALPHABETS.latin,
+  ALPHABETS.coreano,
+  ALPHABETS.russo,
+];
 
 export function isLangId(value: unknown): value is LangId {
-  return value === 'latin' || value === 'coreano';
+  return value === 'latin' || value === 'coreano' || value === 'russo';
 }
 
 /** URL de um asset da letra, respeitando a base do Vite (/lore-coloring/). */

@@ -246,6 +246,26 @@ Além do botão (D18), segurar o dedo parado sobre o desenho toca o som da letra
 - **Cancelamentos**: segundo dedo/pinça durante a espera, `pointercancel` e troca de letra no meio da espera cancelam sem som e sem tinta.
 - **Retorno tátil**: vibração curta (~10 ms) ao disparar, onde o aparelho suporta.
 
+### D20 · Alfabeto russo (33 letras)
+
+Terceiro alfabeto no seletor de bandeiras, ao lado do português e do coreano. Nasceu sem som; o som entrou depois, na D21.
+
+- **Arte**: 11 letras reaproveitam a arte latina de mesmo desenho (А=A, В=B, Е=E, К=K, М=M, Н=H, О=O, Р=P, С=C, Т=T, Х=X) — a pintura, não: cada alfabeto guarda a sua (`russo:a` ≠ `A`). As outras 22 são artes novas no mesmo estilo, aprovadas em prancha de harmonia com as 33 juntas antes de vetorizar.
+- **Sem preto preenchido**: olhos, pupilas, bocas, dentes e língua das letras novas são contorno + interior branco colorível, como no latino — preto só no traço. Variedade de olhos e bocas entre as letras, como no conjunto latino.
+- **Traço igualado**: as fontes novas foram normalizadas para o canvas 329×251 com altura de glifo ~205 px e espessura de traço medida e igualada à latina (~4,0–4,5 px na fonte) antes do pipeline; contornos fechados conferidos letra a letra pelo mapa de regiões do balde.
+- **Pipeline**: `scripts/russo-letras.mjs` é a tabela (id, glifo, reuso); `node scripts/build-assets.mjs russo` regenera `public/russo/**` e a prancha em `_qa/russo/`. Fontes em `assets-src/russo/<id>.png`.
+- **Seletor**: bandeira russa em `src/assets/bandeiras/ru.svg`, grade com 33 letras, escolha salva como os outros alfabetos, `lang="ru"` no anúncio da letra, assets no precache do PWA.
+
+
+### D21 · Som das letras russas
+
+O russo ganha o mesmo som do latim: botão de alto-falante e long press na folha (D18/D19), com os mesmos comportamentos — sem autoplay, reapertar reinicia, trocar de letra ou de alfabeto para o som. O coreano continua sem som. No código, quem decide é o campo `audioDir` do alfabeto (`audio` no latim, `audio/russo` no russo, ausente no coreano); o `aria-label` anuncia o glifo cirílico ("Ouvir a letra Ж").
+
+- **Fontes e crédito**: nenhum vídeo russo tinha as 33 apresentações limpas, então os clipes são uma coletânea dos melhores trechos de quatro canais: ["Russian Alphabet lore: Season 1"](https://www.youtube.com/watch?v=cyRsgwAodWI) (GameMoviesPlay, 16 letras), ["Russian Alphabet Lore | Season 1"](https://www.youtube.com/watch?v=8EgAmbntgdo) (Dumb Ways To Die In Rio, 13 letras), Cole's Russian Alphabet Lore Remastered (П e У, episódios individuais) e FEDETALES THE INVASION (Ф e Ц, episódios individuais).
+- **Primeira versão aprovada em audição**: a coletânea inicial teve 7 letras não identificáveis (К, Н, П, Т, У, Ф, Ц), refeitas de outros trechos/fontes e aprovadas como "bom pra uma primeira versão" — Т, Ф e Ц são vozes de personagem distorcidas e podem ser trocadas se aparecer fonte melhor. Ъ e Ь não têm som próprio no russo; os clipes são a vocalização do personagem na apresentação.
+- **Recorte reproduzível**: `scripts/russo-audio.json` guarda fonte, início, fim e ganho de cada letra; `scripts/split-russo-audio.mjs` regenera `public/audio/russo/<id>.mp3` a partir dos áudios completos baixados localmente (as fontes não moram no repo). Mesmo formato do latim: MP3 mono 44,1 kHz 96 kbps, fade de 15 ms, volume normalizado — 33 clipes, ~0,5 MB.
+- **Offline**: os 33 MP3 entram no precache do PWA (`audio/**` já cobria a subpasta).
+
 ---
 
 ## 2. Alternativas rejeitadas

@@ -75,7 +75,7 @@ export default function App() {
 
   const [langId, setLangId] = useState<LangId>(savedLang);
   /** Cada alfabeto guarda a letra em que a criança estava. */
-  const [indexByLang, setIndexByLang] = useState<Record<LangId, number>>({ latin: 0, coreano: 0 });
+  const [indexByLang, setIndexByLang] = useState<Record<LangId, number>>({ latin: 0, coreano: 0, russo: 0 });
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
 
@@ -102,18 +102,19 @@ export default function App() {
   const letterKey = storageKey(alphabet, letter);
   letterKeyRef.current = letterKey;
 
+  const hasSound = alphabet.audioDir !== undefined;
   const soundNeighbors = useMemo(
     () =>
-      langId === 'latin'
+      hasSound
         ? [
             alphabet.letters[(index + 1) % alphabet.letters.length]!.id,
             alphabet.letters[(index - 1 + alphabet.letters.length) % alphabet.letters.length]!.id,
           ]
         : [],
-    [alphabet, index, langId],
+    [alphabet, hasSound, index],
   );
   const { playing: soundPlaying, play: playSound } = useLetterSound(
-    langId,
+    alphabet,
     letter,
     soundNeighbors,
   );
@@ -215,10 +216,10 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // long press na folha só onde há som (latim); no coreano segurar pinta como sempre
+  // long press na folha só onde há som (latim e russo); no coreano segurar pinta como sempre
   useEffect(() => {
-    painterRef.current?.setLongPressEnabled(langId === 'latin');
-  }, [langId, painterReady]);
+    painterRef.current?.setLongPressEnabled(hasSound);
+  }, [hasSound, painterReady]);
 
   useLayoutEffect(() => {
     const app = appRef.current;
@@ -477,7 +478,7 @@ export default function App() {
         className="letter-status"
         role="status"
         aria-live="polite"
-        lang={langId === 'coreano' ? 'ko' : undefined}
+        lang={langId === 'coreano' ? 'ko' : langId === 'russo' ? 'ru' : undefined}
       >
         {letterDef.glyph}
       </p>
@@ -521,9 +522,9 @@ export default function App() {
             <Arrow direction="left" />
           </button>
 
-          {langId === 'latin' && dockStacked ? (
+          {hasSound && dockStacked ? (
             <SoundButton
-              letter={letter}
+              letter={letterDef.glyph}
               playing={soundPlaying}
               onPlay={playSound}
               className="btn nav"
@@ -555,7 +556,7 @@ export default function App() {
         onZoomIn={zoomIn}
         onZoomOut={zoomOut}
         onClearLetter={() => clearLetter()}
-        soundLetter={langId === 'latin' ? letter : null}
+        soundLetter={hasSound ? letterDef.glyph : null}
         soundPlaying={soundPlaying}
         onSound={playSound}
         onStackedChange={setDockStacked}

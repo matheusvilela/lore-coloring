@@ -1,5 +1,6 @@
 import brFlag from '../assets/bandeiras/br.svg?url';
 import krFlag from '../assets/bandeiras/kr.svg?url';
+import ruFlag from '../assets/bandeiras/ru.svg?url';
 import type { LangId } from '../data/letters';
 
 /**
@@ -11,7 +12,7 @@ import type { LangId } from '../data/letters';
  * sentido da faixa do Brasil. O nome do alfabeto vai no texto ao lado; a imagem
  * é decorativa (`alt=""`).
  */
-const SRC: Record<LangId, string> = { latin: brFlag, coreano: krFlag };
+const SRC: Record<LangId, string> = { latin: brFlag, coreano: krFlag, russo: ruFlag };
 
 export function Flag({ id }: { id: LangId }) {
   return <img className="flag" src={SRC[id]} alt="" draggable={false} />;

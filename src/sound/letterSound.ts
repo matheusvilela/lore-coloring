@@ -1,33 +1,39 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { LangId } from '../data/letters';
+import type { Alphabet } from '../data/letters';
 
-/** URL do clipe da letra latina, respeitando a base do Vite (/lore-coloring/). */
-export function letterSoundUrl(letter: string): string {
-  return `${import.meta.env.BASE_URL}audio/${letter}.mp3`;
+/** URL do clipe da letra, respeitando a base do Vite (/lore-coloring/). */
+export function letterSoundUrl(alphabet: Alphabet, letter: string): string {
+  return `${import.meta.env.BASE_URL}${alphabet.audioDir}/${letter}.mp3`;
 }
 
 /**
- * Som da letra atual (só alfabeto latino — D18).
+ * Som da letra atual, nos alfabetos que têm clipes (latim — D18, russo —
+ * D21; o coreano não tem `audioDir` e fica sem som).
  *
  * Um único elemento tocando por vez: reapertar reinicia o clipe do começo,
  * trocar de letra ou de alfabeto para o som, e nada toca sozinho ao navegar.
  * Os clipes da letra atual e das vizinhas são pré-carregados para o toque
  * responder na hora; falha de carga é silenciosa (nada de erro para a criança).
  */
-export function useLetterSound(langId: LangId, letter: string, neighbors: readonly string[]) {
+export function useLetterSound(alphabet: Alphabet, letter: string, neighbors: readonly string[]) {
   const cacheRef = useRef(new Map<string, HTMLAudioElement>());
   const playingRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
+  const hasSound = alphabet.audioDir !== undefined;
 
-  const elementFor = useCallback((item: string): HTMLAudioElement => {
-    let audio = cacheRef.current.get(item);
-    if (!audio) {
-      audio = new Audio(letterSoundUrl(item));
-      audio.preload = 'auto';
-      cacheRef.current.set(item, audio);
-    }
-    return audio;
-  }, []);
+  const elementFor = useCallback(
+    (item: string): HTMLAudioElement => {
+      const url = letterSoundUrl(alphabet, item);
+      let audio = cacheRef.current.get(url);
+      if (!audio) {
+        audio = new Audio(url);
+        audio.preload = 'auto';
+        cacheRef.current.set(url, audio);
+      }
+      return audio;
+    },
+    [alphabet],
+  );
 
   const stop = useCallback(() => {
     const audio = playingRef.current;
@@ -42,20 +48,20 @@ export function useLetterSound(langId: LangId, letter: string, neighbors: readon
   // trocar de letra ou de alfabeto silencia o clipe anterior
   useEffect(() => {
     stop();
-  }, [langId, letter, stop]);
+  }, [alphabet, letter, stop]);
 
   // pré-carrega atual + vizinhas (mesma ideia do preload das imagens)
   useEffect(() => {
-    if (langId !== 'latin') return;
+    if (!hasSound) return;
     for (const item of [letter, ...neighbors]) {
       elementFor(item).load();
     }
-  }, [langId, letter, neighbors, elementFor]);
+  }, [hasSound, letter, neighbors, elementFor]);
 
   useEffect(() => stop, [stop]);
 
   const play = useCallback(() => {
-    if (langId !== 'latin') return;
+    if (!hasSound) return;
     const audio = elementFor(letter);
     if (playingRef.current && playingRef.current !== audio) {
       playingRef.current.pause();
@@ -76,7 +82,7 @@ export function useLetterSound(langId: LangId, letter: string, neighbors: readon
       if (playingRef.current === audio) playingRef.current = null;
       setPlaying(false);
     });
-  }, [langId, letter, elementFor]);
+  }, [hasSound, letter, elementFor]);
 
   return { playing, play };
 }

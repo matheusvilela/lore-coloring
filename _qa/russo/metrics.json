@@ -1,0 +1,286 @@
+{
+  "lang": "russo",
+  "source": {
+    "w": 329,
+    "h": 251
+  },
+  "box": {
+    "minX": 10,
+    "minY": 10,
+    "maxX": 318,
+    "maxY": 240,
+    "w": 309,
+    "h": 231
+  },
+  "px": {
+    "w": 2048,
+    "h": 1531
+  },
+  "total": 2985129,
+  "metrics": [
+    {
+      "letter": "a",
+      "paths": 2,
+      "regions": 12,
+      "paintable": 9,
+      "largestPct": 18.2,
+      "bytes": 82633
+    },
+    {
+      "letter": "be",
+      "paths": 4,
+      "regions": 7,
+      "paintable": 4,
+      "largestPct": 26.8,
+      "bytes": 76650
+    },
+    {
+      "letter": "ve",
+      "paths": 1,
+      "regions": 13,
+      "paintable": 6,
+      "largestPct": 22.6,
+      "bytes": 77413
+    },
+    {
+      "letter": "ghe",
+      "paths": 4,
+      "regions": 8,
+      "paintable": 5,
+      "largestPct": 15.2,
+      "bytes": 68326
+    },
+    {
+      "letter": "de",
+      "paths": 4,
+      "regions": 4,
+      "paintable": 3,
+      "largestPct": 27.8,
+      "bytes": 78470
+    },
+    {
+      "letter": "ie",
+      "paths": 1,
+      "regions": 17,
+      "paintable": 8,
+      "largestPct": 14.8,
+      "bytes": 79051
+    },
+    {
+      "letter": "io",
+      "paths": 4,
+      "regions": 11,
+      "paintable": 3,
+      "largestPct": 17,
+      "bytes": 72363
+    },
+    {
+      "letter": "zhe",
+      "paths": 3,
+      "regions": 15,
+      "paintable": 8,
+      "largestPct": 17.5,
+      "bytes": 118484
+    },
+    {
+      "letter": "ze",
+      "paths": 2,
+      "regions": 7,
+      "paintable": 3,
+      "largestPct": 22.2,
+      "bytes": 80861
+    },
+    {
+      "letter": "i",
+      "paths": 4,
+      "regions": 6,
+      "paintable": 5,
+      "largestPct": 28.4,
+      "bytes": 105286
+    },
+    {
+      "letter": "i-kratkoe",
+      "paths": 4,
+      "regions": 11,
+      "paintable": 8,
+      "largestPct": 18.3,
+      "bytes": 101383
+    },
+    {
+      "letter": "ka",
+      "paths": 2,
+      "regions": 11,
+      "paintable": 4,
+      "largestPct": 17.8,
+      "bytes": 94794
+    },
+    {
+      "letter": "el",
+      "paths": 2,
+      "regions": 8,
+      "paintable": 4,
+      "largestPct": 16.6,
+      "bytes": 88023
+    },
+    {
+      "letter": "em",
+      "paths": 2,
+      "regions": 12,
+      "paintable": 8,
+      "largestPct": 46.7,
+      "bytes": 118659
+    },
+    {
+      "letter": "en",
+      "paths": 3,
+      "regions": 10,
+      "paintable": 4,
+      "largestPct": 16.4,
+      "bytes": 100940
+    },
+    {
+      "letter": "o",
+      "paths": 2,
+      "regions": 7,
+      "paintable": 5,
+      "largestPct": 30.8,
+      "bytes": 84373
+    },
+    {
+      "letter": "pe",
+      "paths": 3,
+      "regions": 8,
+      "paintable": 4,
+      "largestPct": 22.5,
+      "bytes": 90656
+    },
+    {
+      "letter": "er",
+      "paths": 3,
+      "regions": 6,
+      "paintable": 3,
+      "largestPct": 19,
+      "bytes": 67468
+    },
+    {
+      "letter": "es",
+      "paths": 1,
+      "regions": 21,
+      "paintable": 12,
+      "largestPct": 12.4,
+      "bytes": 92695
+    },
+    {
+      "letter": "te",
+      "paths": 9,
+      "regions": 15,
+      "paintable": 5,
+      "largestPct": 12.8,
+      "bytes": 90430
+    },
+    {
+      "letter": "u",
+      "paths": 4,
+      "regions": 8,
+      "paintable": 7,
+      "largestPct": 10.1,
+      "bytes": 88314
+    },
+    {
+      "letter": "ef",
+      "paths": 2,
+      "regions": 12,
+      "paintable": 11,
+      "largestPct": 8.4,
+      "bytes": 97648
+    },
+    {
+      "letter": "kha",
+      "paths": 7,
+      "regions": 22,
+      "paintable": 10,
+      "largestPct": 28.3,
+      "bytes": 150033
+    },
+    {
+      "letter": "tse",
+      "paths": 2,
+      "regions": 8,
+      "paintable": 7,
+      "largestPct": 13.9,
+      "bytes": 86936
+    },
+    {
+      "letter": "che",
+      "paths": 5,
+      "regions": 5,
+      "paintable": 3,
+      "largestPct": 16.5,
+      "bytes": 72997
+    },
+    {
+      "letter": "sha",
+      "paths": 4,
+      "regions": 9,
+      "paintable": 6,
+      "largestPct": 32,
+      "bytes": 103302
+    },
+    {
+      "letter": "shcha",
+      "paths": 4,
+      "regions": 9,
+      "paintable": 3,
+      "largestPct": 26.4,
+      "bytes": 95856
+    },
+    {
+      "letter": "tverdy-znak",
+      "paths": 2,
+      "regions": 8,
+      "paintable": 5,
+      "largestPct": 20.5,
+      "bytes": 74162
+    },
+    {
+      "letter": "yery",
+      "paths": 4,
+      "regions": 6,
+      "paintable": 4,
+      "largestPct": 26.4,
+      "bytes": 88690
+    },
+    {
+      "letter": "myagky-znak",
+      "paths": 4,
+      "regions": 5,
+      "paintable": 4,
+      "largestPct": 19.8,
+      "bytes": 64530
+    },
+    {
+      "letter": "e",
+      "paths": 3,
+      "regions": 4,
+      "paintable": 3,
+      "largestPct": 19.3,
+      "bytes": 83561
+    },
+    {
+      "letter": "iu",
+      "paths": 6,
+      "regions": 10,
+      "paintable": 7,
+      "largestPct": 23.1,
+      "bytes": 122979
+    },
+    {
+      "letter": "ia",
+      "paths": 4,
+      "regions": 9,
+      "paintable": 4,
+      "largestPct": 22.1,
+      "bytes": 87163
+    }
+  ]
+}

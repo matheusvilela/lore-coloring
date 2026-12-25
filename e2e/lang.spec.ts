@@ -66,11 +66,13 @@ test('troca de alfabeto, pinta o ㄱ e volta com o latim intacto', async ({ page
   const menu = page.getByRole('menu', { name: 'Escolher alfabeto' });
   await expect(menu).toBeVisible();
   const options = menu.getByRole('menuitemradio');
-  await expect(options).toHaveCount(2);
+  await expect(options).toHaveCount(3);
   await expect(options.nth(0)).toHaveAccessibleName('Português');
   await expect(options.nth(0)).toHaveAttribute('aria-checked', 'true');
   await expect(options.nth(1)).toHaveAccessibleName('Coreano');
   await expect(options.nth(1)).toHaveAttribute('aria-checked', 'false');
+  await expect(options.nth(2)).toHaveAccessibleName('Russo');
+  await expect(options.nth(2)).toHaveAttribute('aria-checked', 'false');
 
   await options.nth(1).click();
   await expect(menu).toHaveCount(0);
@@ -151,9 +153,56 @@ test('no celular: bandeira ao lado da lixeira e menu ancorado no botão', async 
   expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(390 - 12 + 1);
 
   // a bandeira atual é a do Brasil; trocar fecha o menu e troca a grade
-  await expect(menu.getByRole('menuitemradio')).toHaveCount(2);
+  await expect(menu.getByRole('menuitemradio')).toHaveCount(3);
   await menu.getByRole('menuitemradio', { name: 'Coreano' }).click();
   await expect(menu).toHaveCount(0);
   await expect(page.locator('.letter-cell')).toHaveCount(40);
   await expect(langButton(page, 'Coreano')).toBeVisible();
+});
+
+test('russo: grade de 33, com som, pintura separada do latim', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'IndexedDB compartilhado: um worker por vez');
+
+  await page.goto('/');
+  await expect.poll(() => inkPixels(page)).toBeGreaterThan(2000);
+  // pinta o A latino: o А russo reaproveita a arte, mas não a pintura
+  await stroke(page);
+  await expect.poll(() => paintPixels(page)).toBeGreaterThan(800);
+  await flushSave(page);
+
+  await page.getByRole('button', { name: 'Grade de letras' }).click();
+  await langButton(page, 'Português').click();
+  await page.getByRole('menuitemradio', { name: 'Russo' }).click();
+  await expect(page.locator('.letter-cell')).toHaveCount(33);
+  await expect(page.getByRole('button', { name: 'Letra А', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Letra Я', exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Letra А', exact: true }).click();
+  await expect(page.locator('.sheet')).toHaveAttribute('data-letter', 'a');
+  const status = page.locator('.letter-status');
+  await expect(status).toHaveText('А');
+  await expect(status).toHaveAttribute('lang', 'ru');
+  await expect.poll(() => inkPixels(page)).toBeGreaterThan(2000);
+  // botão de som no russo (D21) anunciando o glifo, e sem a pintura do A latino
+  await expect(page.getByRole('button', { name: 'Ouvir a letra А' })).toBeVisible();
+  expect(await paintPixels(page)).toBe(0);
+
+  await stroke(page);
+  await expect.poll(() => paintPixels(page)).toBeGreaterThan(800);
+  await flushSave(page);
+
+  // recarregar mantém alfabeto, letra e pintura russa
+  await page.reload();
+  await expect(page.locator('.sheet')).toHaveAttribute('data-letter', 'a');
+  await expect(status).toHaveText('А');
+  await expect.poll(() => paintPixels(page), { timeout: 10_000 }).toBeGreaterThan(500);
+
+  // voltar ao português: o A latino continua com a pintura dele
+  await page.getByRole('button', { name: 'Grade de letras' }).click();
+  await langButton(page, 'Russo').click();
+  await page.getByRole('menuitemradio', { name: 'Português' }).click();
+  await expect(page.locator('.letter-cell')).toHaveCount(26);
+  await page.getByRole('button', { name: 'Letra A', exact: true }).click();
+  await expect(page.locator('.sheet')).toHaveAttribute('data-letter', 'A');
+  await expect.poll(() => paintPixels(page), { timeout: 10_000 }).toBeGreaterThan(500);
 });
