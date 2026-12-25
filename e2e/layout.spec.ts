@@ -207,8 +207,19 @@ test('menu de tamanho: visível, alinhado à direita, linha na base da cunha', a
   expect(baselineGap).toBeCloseTo(2, 0);
 
   await page.setViewportSize({ width: 1280, height: 900 });
+  // o popover se reancora no listener de resize + render do React: medir
+  // na hora pode pegar a posição antiga (abaixo do botão, layout mobile)
+  // antes de assentar acima do botão — esperar assentar, sem afrouxar a
+  // expectativa
+  await expect
+    .poll(async () => {
+      const desktopButton = await button.boundingBox();
+      const desktopPopover = await popover.boundingBox();
+      if (!desktopButton || !desktopPopover) return Number.POSITIVE_INFINITY;
+      return desktopPopover.y + desktopPopover.height - desktopButton.y;
+    })
+    .toBeLessThan(4);
   const desktopButton = await button.boundingBox();
   const desktopPopover = await popover.boundingBox();
-  expect(desktopPopover!.y + desktopPopover!.height).toBeLessThan(desktopButton!.y + 4);
   expect(desktopPopover!.x + desktopPopover!.width).toBeCloseTo(desktopButton!.x + desktopButton!.width, 0);
 });
