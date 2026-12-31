@@ -41,6 +41,7 @@ Para abrir no celular na mesma rede: `npm run dev -- --host` e use o endereço
 | `npm run crop:coreano` | refaz os 40 recortes a partir de `assets-src/coreano/sheet.png` |
 | `npm run split:audio -- <audio>` | regenera `public/audio/{A..Z}.mp3` do áudio-fonte (precisa de `ffmpeg`) |
 | `npm run split:audio:russo -- <pasta>` | regenera `public/audio/russo/*.mp3` dos áudios-fonte (precisa de `ffmpeg`) |
+| `npm run split:audio:coreano -- <pasta>` | regenera `public/audio/coreano/*.mp3` dos áudios-fonte (precisa de `ffmpeg`) |
 
 `node scripts/build-assets.mjs coreano` (ou `latin`/`russo`) regenera um idioma só.
 
@@ -55,18 +56,21 @@ clara se o Node estiver fora da faixa do Vite 8 ou se faltar `npm ci`.
 - **Trackpad**: pinça (equivale a `ctrl` + roda) amplia a folha.
 - **Alfabeto**: na grade, o botão da bandeira (ao lado da lixeira) troca entre
   português, coreano e russo; a escolha fica salva.
-- **Som**: o botão de alto-falante fala a letra atual (latim e russo); apertar
-  de novo reinicia. **Segurar o dedo parado no desenho** (pincel, giz ou
-  balde) também fala a letra, sem deixar tinta; arrastar pinta normalmente.
-  No coreano não há som. Os clipes latinos são recortes do vídeo
+- **Som**: o botão de alto-falante fala a letra atual (latim, coreano e
+  russo); apertar de novo reinicia. **Segurar o dedo parado no desenho**
+  (pincel, giz ou balde) também fala a letra, sem deixar tinta; arrastar pinta
+  normalmente. Os clipes latinos são recortes do vídeo
   ["Alfabeto Lore em Português"](https://www.youtube.com/watch?v=oYgaTMQyE_Q),
   do canal SuperSmartClub; os russos são uma coletânea de quatro canais
   (GameMoviesPlay, Dumb Ways To Die In Rio, Cole's Russian Alphabet Lore
-  Remastered e FEDETALES THE INVASION) — créditos e trechos em
-  `scripts/russo-audio.json` (decisões D18, D19 e D21 em `docs/decisoes.md`).
-  Para regenerá-los, baixe os áudios dos vídeos e rode
-  `npm run split:audio -- <arquivo-de-audio>` (latim) ou
-  `npm run split:audio:russo -- <pasta-com-as-fontes>` (russo).
+  Remastered e FEDETALES THE INVASION); os coreanos vêm do Purple S
+  ("Korean Alphabet Lore SFX"), de Juan Jose (reupload da série do INJEF) e do
+  canal 한글 로어 친구들 — créditos e trechos em `scripts/russo-audio.json` e
+  `scripts/coreano-audio.json` (decisões D18, D19, D21 e D22 em
+  `docs/decisoes.md`). Para regenerá-los, baixe os áudios dos vídeos e rode
+  `npm run split:audio -- <arquivo-de-audio>` (latim),
+  `npm run split:audio:russo -- <pasta-com-as-fontes>` (russo) ou
+  `npm run split:audio:coreano -- <pasta-com-as-fontes>` (coreano).
 
 ### Testes
 
@@ -89,5 +93,6 @@ rodando.
 - `public/russo/{letra}/` — idem para o russo (D20)
 - `public/audio/{A..Z}.mp3` — clipes de som das letras latinas (D18)
 - `public/audio/russo/{id}.mp3` — clipes de som das letras russas (D21)
+- `public/audio/coreano/{id}.mp3` — clipes de som dos jamo coreanos (D22)
 - `src/canvas/` — motor de pintura (camadas, comandos, undo, balde)
 - `e2e/` — testes de ponta a ponta

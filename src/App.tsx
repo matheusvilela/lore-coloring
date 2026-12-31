@@ -216,7 +216,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // long press na folha só onde há som (latim e russo); no coreano segurar pinta como sempre
+  // long press na folha onde há som (latim, coreano e russo — D19/D22)
   useEffect(() => {
     painterRef.current?.setLongPressEnabled(hasSound);
   }, [hasSound, painterReady]);

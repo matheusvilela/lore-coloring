@@ -8,7 +8,7 @@ export function letterSoundUrl(alphabet: Alphabet, letter: string): string {
 
 /**
  * Som da letra atual, nos alfabetos que têm clipes (latim — D18, russo —
- * D21; o coreano não tem `audioDir` e fica sem som).
+ * D21, coreano — D22; os três têm `audioDir`).
  *
  * Um único elemento tocando por vez: reapertar reinicia o clipe do começo,
  * trocar de letra ou de alfabeto para o som, e nada toca sozinho ao navegar.

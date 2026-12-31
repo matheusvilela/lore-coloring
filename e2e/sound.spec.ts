@@ -169,20 +169,44 @@ test('apertar toca a letra, reapertar reinicia e navegar para o som', async ({ p
   expect(plays[2]!.src).toContain('/audio/B.mp3');
 });
 
-test('coreano não tem botão de som', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'troca de alfabeto uma vez só');
-
-  await page.setViewportSize({ width: 1280, height: 900 });
+/** Troca para o coreano pela grade e abre a letra ㄱ. */
+async function openKoreanGiyeok(page: Page): Promise<void> {
   await page.goto('/');
-  await expect(soundButton(page)).toBeVisible();
-
   await page.getByRole('button', { name: 'Grade de letras' }).click();
   await page.getByRole('button', { name: 'Alfabeto: Português. Trocar alfabeto' }).click();
   await page.getByRole('menuitemradio', { name: 'Coreano' }).click();
   await page.getByRole('button', { name: 'Letra ㄱ', exact: true }).click();
-
   await expect(page.locator('.sheet')).toHaveAttribute('data-letter', 'giyeok');
-  await expect(soundButton(page)).toHaveCount(0);
+}
+
+test('coreano: botão toca o clipe coreano e navegar troca sem autoplay', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'troca de alfabeto uma vez só');
+
+  await stubAudio(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openKoreanGiyeok(page);
+
+  const sound = soundButton(page);
+  await expect(sound).toHaveCount(1);
+  await expect(sound).toBeVisible();
+  await expect(sound).toHaveAccessibleName('Ouvir a letra ㄱ');
+
+  await sound.click();
+  await expect(sound).toHaveClass(/is-playing/);
+  let events = await plays(page);
+  expect(events).toHaveLength(1);
+  expect(events[0]!.src).toContain('/audio/coreano/giyeok.mp3');
+
+  // navegar para o som, anuncia a nova letra e não toca sozinho (D18/D22)
+  await page.getByRole('button', { name: 'Próxima letra' }).click();
+  await expect(sound).toHaveAccessibleName('Ouvir a letra ㄴ');
+  await expect(sound).not.toHaveClass(/is-playing/);
+  expect(await plays(page)).toHaveLength(1);
+
+  await sound.click();
+  events = await plays(page);
+  expect(events).toHaveLength(2);
+  expect(events[1]!.src).toContain('/audio/coreano/nieun.mp3');
 });
 
 test('segurar na folha toca a letra sem pintar; arrastar com o mesmo toque não pinta', async ({
@@ -251,27 +275,23 @@ test('balde segurado toca sem preencher; borracha segurada não toca', async ({ 
   expect(await plays(page)).toHaveLength(1);
 });
 
-test('coreano: segurar na folha não toca e pinta como sempre', async ({ page }, testInfo) => {
+test('coreano: segurar na folha toca a letra sem pintar', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'troca de alfabeto uma vez só');
 
   await stubAudio(page);
-  await page.goto('/');
-  await expect(soundButton(page)).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openKoreanGiyeok(page);
 
-  await page.getByRole('button', { name: 'Grade de letras' }).click();
-  await page.getByRole('button', { name: 'Alfabeto: Português. Trocar alfabeto' }).click();
-  await page.getByRole('menuitemradio', { name: 'Coreano' }).click();
-  await page.getByRole('button', { name: 'Letra ㄱ', exact: true }).click();
-  await expect(page.locator('.sheet')).toHaveAttribute('data-letter', 'giyeok');
-
+  const sound = soundButton(page);
+  await expect(sound).toBeVisible();
   const { cx, cy } = await sheetCenter(page);
-  await holdStill(page, cx, cy);
-  await page.mouse.up();
 
-  expect(await plays(page)).toHaveLength(0);
-  // sem gesto armado, o toque parado é um pontinho de tinta comum
-  await expect.poll(() => paintPixels(page)).toBeGreaterThan(0);
-  await expect(page.getByRole('button', { name: 'Desfazer' })).toBeEnabled();
+  await holdStill(page, cx, cy);
+  await expect.poll(async () => (await plays(page)).length).toBe(1);
+  expect((await plays(page))[0]!.src).toContain('/audio/coreano/giyeok.mp3');
+  await expect(sound).toHaveClass(/is-playing/);
+  await page.mouse.up();
+  expect(await paintPixels(page)).toBe(0);
 });
 
 /** Troca para o russo pela grade e abre a letra А. */

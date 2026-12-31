@@ -34,7 +34,7 @@ type Props = {
   onZoomIn: () => void;
   onZoomOut: () => void;
   onClearLetter: () => void;
-  /** glifo da letra atual, ou null em alfabeto sem som (coreano — D18/D21) */
+  /** glifo da letra atual, ou null em alfabeto sem som (os três têm som — D18/D21/D22) */
   soundLetter: string | null;
   soundPlaying: boolean;
   onSound: () => void;
