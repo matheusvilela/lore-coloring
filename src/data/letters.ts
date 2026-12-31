@@ -28,7 +28,7 @@ export type Alphabet = {
   countLabel: string;
   /**
    * Diretório dos clipes de som em `public/` (`<audioDir>/<id>.mp3`), ou
-   * ausente quando o alfabeto não tem som (coreano — D18/D21).
+   * ausente quando o alfabeto não tem som (os três alfabetos têm som — D18/D21/D22).
    */
   audioDir?: string;
   letters: readonly LetterDef[];
@@ -149,6 +149,7 @@ export const ALPHABETS: Record<LangId, Alphabet> = {
     dir: 'coreano',
     storagePrefix: 'coreano:',
     countLabel: 'os 40 jamo',
+    audioDir: 'audio/coreano',
     letters: COREANO,
   },
   russo: {

@@ -1,0 +1,404 @@
+{
+  "note": "coletanea dos melhores clipes entre as fontes; 17 letras refeitas (tieut, a, ya, yu, eu, i e as 11 vogais compostas) e conjunto aprovado em audicao em 2026-12-31 (D22)",
+  "format": {
+    "codec": "mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "bitrateKbps": 96,
+    "fadeMs": 15
+  },
+  "sources": {
+    "sfx": {
+      "title": "Korean Alphabet Lore SFX",
+      "channel": "Purple S",
+      "url": "https://www.youtube.com/watch?v=SMqYYMM5kiA",
+      "file": "sfx.m4a"
+    },
+    "temporada": {
+      "title": "Korean Alphabet Lore Season 1 (REUPLOADED)",
+      "channel": "Juan Jose (reupload; original INJEF)",
+      "url": "https://www.youtube.com/watch?v=q9axG83g-As",
+      "file": "temporada.m4a"
+    },
+    "extended": {
+      "title": "Extended Hangul Lore 12 Vowel Letters",
+      "channel": "한글 로어 친구들",
+      "url": "https://www.youtube.com/watch?v=kxVGsT5xCdk",
+      "file": "extended.m4a"
+    },
+    "hangul-comp": {
+      "title": "몰아보기ㅣKorean Alphabet Lore Friends",
+      "channel": "한글 로어 친구들",
+      "url": "https://www.youtube.com/watch?v=UYaRfm2dXpY",
+      "file": "hangul-comp.m4a"
+    },
+    "hangul-tieut": {
+      "title": "ㅌㅣKorean Alphabet Lore Friends",
+      "channel": "한글 로어 친구들",
+      "url": "https://www.youtube.com/watch?v=Blbqn0WZJR0",
+      "file": "hangul-tieut.m4a"
+    }
+  },
+  "clips": [
+    {
+      "id": "giyeok",
+      "letter": "ㄱ",
+      "source": "sfx",
+      "start": 0.02,
+      "end": 0.78,
+      "duration": 0.76,
+      "gainDb": 2.05
+    },
+    {
+      "id": "nieun",
+      "letter": "ㄴ",
+      "source": "sfx",
+      "start": 1.16,
+      "end": 2.09,
+      "duration": 0.93,
+      "gainDb": 4.04
+    },
+    {
+      "id": "digeut",
+      "letter": "ㄷ",
+      "source": "sfx",
+      "start": 2.5,
+      "end": 3.3,
+      "duration": 0.8,
+      "gainDb": 6.26
+    },
+    {
+      "id": "rieul",
+      "letter": "ㄹ",
+      "source": "sfx",
+      "start": 3.47,
+      "end": 4.45,
+      "duration": 0.98,
+      "gainDb": 5.87
+    },
+    {
+      "id": "mieum",
+      "letter": "ㅁ",
+      "source": "sfx",
+      "start": 4.48,
+      "end": 6.38,
+      "duration": 1.9,
+      "gainDb": 4.35
+    },
+    {
+      "id": "bieup",
+      "letter": "ㅂ",
+      "source": "sfx",
+      "start": 6.72,
+      "end": 7.53,
+      "duration": 0.81,
+      "gainDb": -3.14
+    },
+    {
+      "id": "siot",
+      "letter": "ㅅ",
+      "source": "sfx",
+      "start": 8.04,
+      "end": 9.05,
+      "duration": 1.01,
+      "gainDb": 4.12
+    },
+    {
+      "id": "ieung",
+      "letter": "ㅇ",
+      "source": "sfx",
+      "start": 9.37,
+      "end": 10.48,
+      "duration": 1.11,
+      "gainDb": 3.1
+    },
+    {
+      "id": "jieut",
+      "letter": "ㅈ",
+      "source": "sfx",
+      "start": 10.63,
+      "end": 11.22,
+      "duration": 0.59,
+      "gainDb": 6.84
+    },
+    {
+      "id": "chieut",
+      "letter": "ㅊ",
+      "source": "sfx",
+      "start": 11.5,
+      "end": 12.88,
+      "duration": 1.38,
+      "gainDb": 3.3
+    },
+    {
+      "id": "kieuk",
+      "letter": "ㅋ",
+      "source": "sfx",
+      "start": 13.03,
+      "end": 13.79,
+      "duration": 0.76,
+      "gainDb": 5.66
+    },
+    {
+      "id": "tieut",
+      "letter": "ㅌ",
+      "source": "hangul-tieut",
+      "start": 2.02,
+      "end": 2.45,
+      "duration": 0.43,
+      "gainDb": -1.97
+    },
+    {
+      "id": "pieup",
+      "letter": "ㅍ",
+      "source": "sfx",
+      "start": 16.09,
+      "end": 17.23,
+      "duration": 1.14,
+      "gainDb": 5.46
+    },
+    {
+      "id": "hieut",
+      "letter": "ㅎ",
+      "source": "sfx",
+      "start": 17.64,
+      "end": 18.54,
+      "duration": 0.9,
+      "gainDb": 2.93
+    },
+    {
+      "id": "a",
+      "letter": "ㅏ",
+      "source": "extended",
+      "start": 1.8,
+      "end": 3.05,
+      "duration": 1.25,
+      "gainDb": -2.95
+    },
+    {
+      "id": "ya",
+      "letter": "ㅑ",
+      "source": "hangul-comp",
+      "start": 133.9,
+      "end": 134.35,
+      "duration": 0.45,
+      "gainDb": -6.65
+    },
+    {
+      "id": "eo",
+      "letter": "ㅓ",
+      "source": "temporada",
+      "start": 289.43,
+      "end": 291.3,
+      "duration": 1.87,
+      "gainDb": 4.36
+    },
+    {
+      "id": "yeo",
+      "letter": "ㅕ",
+      "source": "temporada",
+      "start": 293.18,
+      "end": 294.37,
+      "duration": 1.19,
+      "gainDb": 3.02
+    },
+    {
+      "id": "o",
+      "letter": "ㅗ",
+      "source": "temporada",
+      "start": 298.68,
+      "end": 300.47,
+      "duration": 1.79,
+      "gainDb": 3.97
+    },
+    {
+      "id": "yo",
+      "letter": "ㅛ",
+      "source": "temporada",
+      "start": 315.18,
+      "end": 317.78,
+      "duration": 2.6,
+      "gainDb": 3.7
+    },
+    {
+      "id": "u",
+      "letter": "ㅜ",
+      "source": "temporada",
+      "start": 321.73,
+      "end": 322.79,
+      "duration": 1.06,
+      "gainDb": -1.04
+    },
+    {
+      "id": "yu",
+      "letter": "ㅠ",
+      "source": "extended",
+      "start": 12.5,
+      "end": 13.3,
+      "duration": 0.8,
+      "gainDb": -8.78
+    },
+    {
+      "id": "eu",
+      "letter": "ㅡ",
+      "source": "extended",
+      "start": 13.45,
+      "end": 14.4,
+      "duration": 0.95,
+      "gainDb": -5.09
+    },
+    {
+      "id": "i",
+      "letter": "ㅣ",
+      "source": "extended",
+      "start": 8.55,
+      "end": 9.45,
+      "duration": 0.9,
+      "gainDb": 3.02
+    },
+    {
+      "id": "ssang-giyeok",
+      "letter": "ㄲ",
+      "source": "temporada",
+      "start": 1004.38,
+      "end": 1006.78,
+      "duration": 2.4,
+      "gainDb": 4.58
+    },
+    {
+      "id": "ssang-digeut",
+      "letter": "ㄸ",
+      "source": "temporada",
+      "start": 1007.18,
+      "end": 1009.78,
+      "duration": 2.6,
+      "gainDb": 3.28
+    },
+    {
+      "id": "ssang-bieup",
+      "letter": "ㅃ",
+      "source": "temporada",
+      "start": 1011.18,
+      "end": 1013.78,
+      "duration": 2.6,
+      "gainDb": 5.22
+    },
+    {
+      "id": "ssang-siot",
+      "letter": "ㅆ",
+      "source": "temporada",
+      "start": 1016.18,
+      "end": 1018.78,
+      "duration": 2.6,
+      "gainDb": 3.63
+    },
+    {
+      "id": "ssang-jieut",
+      "letter": "ㅉ",
+      "source": "temporada",
+      "start": 1020.18,
+      "end": 1022.78,
+      "duration": 2.6,
+      "gainDb": 3.36
+    },
+    {
+      "id": "ae",
+      "letter": "ㅐ",
+      "source": "extended",
+      "start": 6.1,
+      "end": 7.0,
+      "duration": 0.9,
+      "gainDb": -5.58
+    },
+    {
+      "id": "yae",
+      "letter": "ㅒ",
+      "source": "extended",
+      "start": 4.1,
+      "end": 5.3,
+      "duration": 1.2,
+      "gainDb": -3.62
+    },
+    {
+      "id": "e",
+      "letter": "ㅔ",
+      "source": "hangul-comp",
+      "start": 208.62,
+      "end": 209.4,
+      "duration": 0.78,
+      "gainDb": 2.64
+    },
+    {
+      "id": "ye",
+      "letter": "ㅖ",
+      "source": "hangul-comp",
+      "start": 216.52,
+      "end": 216.95,
+      "duration": 0.43,
+      "gainDb": -1.82
+    },
+    {
+      "id": "wa",
+      "letter": "ㅘ",
+      "source": "temporada",
+      "start": 903.65,
+      "end": 904.5,
+      "duration": 0.85,
+      "gainDb": -2.04
+    },
+    {
+      "id": "wae",
+      "letter": "ㅙ",
+      "source": "temporada",
+      "start": 906.58,
+      "end": 907.25,
+      "duration": 0.67,
+      "gainDb": 1.45
+    },
+    {
+      "id": "oe",
+      "letter": "ㅚ",
+      "source": "temporada",
+      "start": 911.56,
+      "end": 912.28,
+      "duration": 0.72,
+      "gainDb": 1.77
+    },
+    {
+      "id": "wo",
+      "letter": "ㅝ",
+      "source": "temporada",
+      "start": 914.37,
+      "end": 915.17,
+      "duration": 0.8,
+      "gainDb": -0.36
+    },
+    {
+      "id": "we",
+      "letter": "ㅞ",
+      "source": "temporada",
+      "start": 918.4,
+      "end": 919.55,
+      "duration": 1.15,
+      "gainDb": 0.01
+    },
+    {
+      "id": "wi",
+      "letter": "ㅟ",
+      "source": "temporada",
+      "start": 921.4,
+      "end": 921.95,
+      "duration": 0.55,
+      "gainDb": 2.85
+    },
+    {
+      "id": "ui",
+      "letter": "ㅢ",
+      "source": "temporada",
+      "start": 933.8,
+      "end": 934.95,
+      "duration": 1.15,
+      "gainDb": 6.16
+    }
+  ]
+}

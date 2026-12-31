@@ -266,6 +266,15 @@ O russo ganha o mesmo som do latim: botão de alto-falante e long press na folha
 - **Recorte reproduzível**: `scripts/russo-audio.json` guarda fonte, início, fim e ganho de cada letra; `scripts/split-russo-audio.mjs` regenera `public/audio/russo/<id>.mp3` a partir dos áudios completos baixados localmente (as fontes não moram no repo). Mesmo formato do latim: MP3 mono 44,1 kHz 96 kbps, fade de 15 ms, volume normalizado — 33 clipes, ~0,5 MB.
 - **Offline**: os 33 MP3 entram no precache do PWA (`audio/**` já cobria a subpasta).
 
+### D22 · Som dos jamo coreanos
+
+O coreano ganha o mesmo som do latim/russo: botão de alto-falante e long press na folha (D18/D19/D21), com os mesmos comportamentos — sem autoplay, reapertar reinicia, trocar de letra ou de alfabeto para o som. No código, quem decide é o campo `audioDir` do alfabeto (`audio` no latim, `audio/russo` no russo, `audio/coreano` no coreano); o `aria-label` anuncia o glifo ("Ouvir a letra ㄱ").
+
+- **Fontes e crédito**: os clipes são recortes de três fontes: Purple S, ["Korean Alphabet Lore SFX"](https://www.youtube.com/watch?v=SMqYYMM5kiA) (13 consoantes básicas); Juan Jose, ["Korean Alphabet Lore Season 1 (REUPLOADED)"](https://www.youtube.com/watch?v=q9axG83g-As) (reupload da série do INJEF; vogais ㅓㅕㅗㅛㅜ, 5 duplas e compostas ㅘㅙㅚㅝㅞㅟㅢ); e 한글 로어 친구들 (ㅌ em [vídeo](https://www.youtube.com/watch?v=Blbqn0WZJR0); ㅏㅠㅡㅣㅐㅒ em [vídeo](https://www.youtube.com/watch?v=kxVGsT5xCdk); ㅑㅔㅖ em [vídeo](https://www.youtube.com/watch?v=UYaRfm2dXpY)).
+- **Audição aprovada**: a primeira versão teve 17 letras reprovadas (ㅌㅠㅡ ruins, ㅏㅑㅣ com outra voz ao fundo, 11 compostas estranhas por recorte pegando cena ao redor), refeitas com uma enunciação só/outras fontes e aprovadas; ㅖ e ㅟ são rajadas bem curtas.
+- **Recorte reproduzível**: `scripts/coreano-audio.json` guarda fonte, início, fim e ganho de cada letra; `scripts/split-coreano-audio.mjs` regenera `public/audio/coreano/<id>.mp3` a partir dos áudios completos baixados localmente (as fontes não moram no repo). Mesmo formato do latim: MP3 mono 44,1 kHz 96 kbps, fade de 15 ms, volume normalizado — 40 clipes, ~0,65 MB.
+- **Offline**: os 40 MP3 entram no precache do PWA (`audio/**` já cobria a subpasta).
+
 ---
 
 ## 2. Alternativas rejeitadas
